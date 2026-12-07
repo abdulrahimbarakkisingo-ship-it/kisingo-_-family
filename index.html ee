@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090909">
+<meta name="description" content="KISINGO FAMILY — One family. One connection. Forever.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>KISINGO FAMILY</title>
+<style>
+:root{--bg:#090909;--panel:#151515;--panel2:#1e1e1e;--gold:#d8b45a;--gold2:#f2d98e;--muted:#aaa;--line:#3a301d;--white:#f8f5ed;--green:#b6d6a4}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#3b2c10 0%,#111 38%,var(--bg) 72%);color:var(--white);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.app{max-width:1050px;margin:auto;min-height:100vh;padding:16px 15px 100px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0 17px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px}.crest{width:45px;height:45px;border:1px solid var(--gold);border-radius:14px;display:grid;place-items:center;color:var(--gold2);font-size:24px;background:linear-gradient(145deg,#29210f,#0c0c0c)}
+h1{font-size:16px;letter-spacing:1.7px;margin:0;color:var(--gold2)}.tag{font-size:9px;letter-spacing:1.4px;color:var(--muted);margin-top:3px}
+.pill{border:1px solid #5a4925;color:var(--gold2);border-radius:30px;padding:7px 10px;font-size:10px;white-space:nowrap}
+.hero{padding:27px 0 15px}.eyebrow{color:var(--gold);letter-spacing:2px;font-size:10px;font-weight:800}.hero h2{font-size:clamp(28px,7vw,43px);line-height:1.08;margin:9px 0}.hero p{color:var(--muted);line-height:1.55;margin:0;max-width:680px}
+.notice{border:1px solid #665124;background:#211b0d;border-radius:13px;padding:12px 14px;color:#e8d7a9;font-size:12px;line-height:1.5;margin:14px 0}
+.section{margin-top:17px;scroll-margin-top:12px}.section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}.section-title h3{font-size:15px;letter-spacing:.4px;color:var(--gold2);margin:0}.sub{font-size:11px;color:var(--muted);line-height:1.5}
+.card{background:linear-gradient(145deg,#1a1a1a,#101010);border:1px solid #30291c;border-radius:17px;padding:15px;box-shadow:0 10px 28px #0004}
+.grid{display:grid;grid-template-columns:1.25fr .75fr;gap:13px}.stack{display:grid;gap:13px}
+.btn{border:0;border-radius:11px;background:linear-gradient(135deg,#f0d78c,#b98c32);color:#17120a;font-weight:800;padding:10px 14px}.btn.secondary{background:#242018;color:var(--gold2);border:1px solid #65512a}.btn.ghost{background:transparent;color:#ddd;border:1px solid #51452b}
+.field{display:grid;gap:5px;color:var(--gold2);font-size:11px}.field input,.field textarea,.field select{width:100%;background:#090909;border:1px solid #38332a;border-radius:10px;padding:11px;color:white;outline:none}.field textarea{min-height:75px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--gold)}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.full{grid-column:1/-1}
+.messages{height:240px;overflow:auto;display:flex;flex-direction:column;gap:9px;padding:4px 2px 12px}.msg{max-width:88%;background:#242424;border:1px solid #333;border-radius:13px 13px 13px 4px;padding:9px 11px;font-size:13px;line-height:1.4}.msg.mine{align-self:flex-end;background:#3a2e13;border-color:#715a27;border-radius:13px 13px 4px 13px}.sender{font-size:10px;color:var(--gold2);margin-bottom:3px}.time{font-size:9px;color:#aaa;text-align:right;margin-top:4px}
+.composer{display:flex;gap:8px;border-top:1px solid #30291a;padding-top:11px}.composer input{min-width:0;flex:1;background:#090909;border:1px solid #38332a;border-radius:11px;padding:11px;color:white;outline:none}
+.members{display:grid;gap:11px}.member{display:flex;align-items:center;gap:10px}.avatar{width:35px;height:35px;border-radius:50%;display:grid;place-items:center;background:#302712;border:1px solid #705a2b;color:var(--gold2);font-weight:700}.member small{display:block;color:var(--muted);margin-top:2px;font-size:10px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.tile{padding:13px 7px;text-align:center;border:1px solid #30291a;border-radius:13px;background:#131313}.tile b{display:block;color:var(--gold2);font-size:21px}.tile span{font-size:10px;color:var(--muted)}
+.item{border:1px solid #332b1d;border-radius:11px;padding:10px;margin-top:8px;background:#111}.item strong{color:var(--gold2);font-size:12px}.item p{margin:5px 0 0;color:#ccc;font-size:12px;line-height:1.45}.empty{color:#888;font-size:12px;padding:8px 0}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.tagline{font-size:10px;color:#b9a36c}
+footer{text-align:center;color:#777;font-size:10px;letter-spacing:1px;margin-top:28px;line-height:1.8}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0c0c0cf2;border-top:1px solid #352b17;display:flex;justify-content:center;gap:clamp(8px,4vw,38px);padding:9px 7px calc(9px + env(safe-area-inset-bottom));backdrop-filter:blur(12px);z-index:5}
+nav a{color:#b9b1a0;text-decoration:none;text-align:center;font-size:9px;min-width:43px}nav a strong{display:block;font-size:18px;color:var(--gold);font-weight:500;margin-bottom:2px}
+.small-note{font-size:10px;color:#999;line-height:1.5}.hidden{display:none!important}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.tiles{grid-template-columns:repeat(2,1fr)}.pill{font-size:9px}}
+</style>
+</head>
+<body>
+<div class="app" id="home">
+<header><div class="brand"><div class="crest">♛</div><div><h1>KISINGO FAMILY</h1><div class="tag">ONE FAMILY. ONE CONNECTION. FOREVER.</div></div></div><div class="pill">PRIVATE FAMILY SPACE</div></header>
+<section class="hero"><div class="eyebrow">WELCOME HOME</div><h2>Our family. <span style="color:var(--gold2)">Our memories.</span></h2><p>A special place for the Kisingo family to stay close, share updates and keep precious memories together.</p></section>
+<div class="notice"><b>PREVIEW BUILD · LOCAL DEMO ONLY</b><br>This version lets you explore the design and try sample features on this device. It is not yet a live family network: other family members cannot see these entries. Do not enter real passwords, private contacts or sensitive documents here. Secure sign-in, approvals across devices, real-time chat, notifications and calls need a properly configured online backend.</div>
+<div class="tiles">
+<div class="tile"><b>✉</b><span>Family & private chats</span></div><div class="tile"><b>♡</b><span>Memories gallery</span></div><div class="tile"><b>☆</b><span>Announcements</span></div><div class="tile"><b>▦</b><span>Family calendar</span></div>
+</div>
+<section class="section" id="admin">
+<div class="card">
+<div class="section-title"><h3>♛ PARENT ADMINISTRATION</h3><span class="tagline">2 parent admins · equal powers</span></div>
+<p class="sub">Mum and Dad will each have their own administrator account. The finished version must enforce exactly two parent administrator places securely on the server.</p>
+<div class="notice" style="margin-bottom:0">Account creation is not enabled in this preview. The live setup will use private parent invitation codes and secure authentication. Please do not type passwords or invitation codes into this demo.</div>
+</div></section>
+<div class="grid section">
+<section class="card" id="chat">
+<div class="section-title"><h3>Family Lounge</h3><span class="tagline">Demo chat</span></div>
+<div class="messages" id="messages" aria-live="polite"><div class="msg"><div class="sender">KISINGO FAMILY</div>Welcome to our family space. A new chapter begins here. ❤️<div class="time">WELCOME</div></div><div class="msg"><div class="sender">FAMILY NOTICE</div>Launch target: 1 January 2027. One family, one connection.<div class="time">ANNOUNCEMENT</div></div></div>
+<form class="composer" id="sendForm"><input id="messageInput" maxlength="500" placeholder="Write a sample message…" autocomplete="off" aria-label="Write a sample message"><button class="btn" type="submit">Send</button></form>
+<p class="small-note">Messages are stored only in this browser on this device. They are not sent to Mum, Dad or anyone else.</p>
+</section>
+<aside class="card" id="family"><div class="section-title"><h3>Our Family</h3><span class="tagline">5–10 members planned</span></div><div class="members">
+<div class="member"><div class="avatar">M</div><div>Mum<small>Parent administrator · planned</small></div></div>
+<div class="member"><div class="avatar">D</div><div>Dad<small>Parent administrator · planned</small></div></div>
+<div class="member"><div class="avatar">F</div><div>Family members<small>Join by invitation and parent approval</small></div></div>
+</div></aside></div>
+<section class="section" id="memories"><div class="card"><div class="section-title"><h3>♡ Family Memories</h3><span class="tagline">Everyone may suggest</span></div><p class="sub">Family members can submit photos or videos. Mum or Dad approves each item before it appears in the official gallery.</p>
+<form id="memoryForm" class="formgrid"><label class="field">Memory title<input id="memoryTitle" maxlength="70" required placeholder="e.g. Family celebration"></label><label class="field">Who is suggesting it?<input id="memoryBy" maxlength="40" required placeholder="Your name"></label><label class="field full">Short description<textarea id="memoryDescription" maxlength="250" placeholder="Add a little context (optional)"></textarea></label><label class="field full">Choose a photo (preview only)<input id="memoryFile" type="file" accept="image/*"></label><div class="full"><button class="btn" type="submit">Submit for parent approval</button></div></form><div id="memoryList"><div class="empty">No sample memories submitted yet.</div></div><p class="small-note">This demo does not upload files to a server. Selected photos are not published or shared.</p></div></section>
+<section class="section" id="announcements"><div class="card"><div class="section-title"><h3>☆ Family Announcements</h3><span class="tagline">Parent approval required</span></div><p class="sub">Anyone in the family can suggest an announcement. Mum or Dad approves it before the whole family sees it.</p>
+<form id="announcementForm" class="formgrid"><label class="field">Announcement title<input id="announcementTitle" maxlength="70" required placeholder="e.g. Family meeting"></label><label class="field">Suggested by<input id="announcementBy" maxlength="40" required placeholder="Your name"></label><label class="field full">Details<textarea id="announcementDetails" maxlength="400" required placeholder="What should the family know?"></textarea></label><div class="full"><button class="btn" type="submit">Send suggestion for approval</button></div></form><div id="announcementList"><div class="empty">No announcement suggestions yet.</div></div></div></section>
+<section class="section" id="calendar"><div class="card"><div class="section-title"><h3>▦ Family Calendar</h3><span class="tagline">Parent approval required</span></div><p class="sub">Suggest birthdays, anniversaries, school events, celebrations and family meetings. Mum or Dad approves events before they join the family calendar.</p>
+<form id="eventForm" class="formgrid"><label class="field">Event name<input id="eventTitle" maxlength="70" required placeholder="e.g. Family birthday"></label><label class="field">Suggested by<input id="eventBy" maxlength="40" required placeholder="Your name"></label><label class="field">Date<input id="eventDate" type="date" required></label><label class="field">Event type<select id="eventType"><option>Birthday</option><option>Anniversary</option><option>School event</option><option>Family meeting</option><option>Celebration</option><option>Other</option></select></label><label class="field full">Notes<textarea id="eventNotes" maxlength="250" placeholder="Optional details"></textarea></label><div class="full"><button class="btn" type="submit">Suggest calendar event</button></div></form><div id="eventList"><div class="empty">No event suggestions yet.</div></div></div></section>
+<section class="section" id="library"><div class="card"><div class="section-title"><h3>▤ Private Family Library</h3><span class="tagline">Mum & Dad manage</span></div><p class="sub">The finished version will let only Mum and Dad create, edit and save official family rules, important contacts, documents, values and notes. Approved family members can view them.</p><div class="notice">Parent-only editing will be enforced by secure sign-in in the live version. This preview has no verified parent accounts, so it does not allow saving private family information.</div></div></section>
+<section class="section" id="calls"><div class="card"><div class="section-title"><h3>☎ Family Calls & Notifications</h3><span class="tagline">Planned features</span></div><div class="grid"><div><b style="color:var(--gold2);font-size:12px">Voice, video & group calls</b><p class="sub">Planned for the live version. Calls need an internet or mobile-data connection.</p></div><div><b style="color:var(--gold2);font-size:12px">Family alerts</b><p class="sub">New message and important announcement notifications, with mute controls for conversations.</p></div></div></div></section>
+<footer>MADE WITH LOVE FOR THE KISINGO FAMILY · EST. 2026<br>Target launch: 1 JANUARY 2027</footer>
+</div>
+<nav aria-label="Main navigation"><a href="#home"><strong>⌂</strong>Home</a><a href="#chat"><strong>✉</strong>Chat</a><a href="#memories"><strong>♡</strong>Memories</a><a href="#announcements"><strong>☆</strong>Notices</a><a href="#calendar"><strong>▦</strong>Calendar</a><a href="#library"><strong>▤</strong>Library</a></nav>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='kisingo-family-preview-v2';
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function read(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}}
+function write(data){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}}
+const state=read();
+function addChat(text,time){const el=document.createElement('div');el.className='msg mine';const s=document.createElement('div');s.className='sender';s.textContent='YOU · THIS DEVICE';const b=document.createElement('div');b.textContent=text;const t=document.createElement('div');t.className='time';t.textContent=time;el.append(s,b,t);$('messages').append(el);$('messages').scrollTop=$('messages').scrollHeight;}
+(state.chat||[]).forEach(m=>addChat(m.text,m.time));
+$('sendForm').addEventListener('submit',e=>{e.preventDefault();const v=$('messageInput').value.trim();if(!v)return;const time=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});state.chat=state.chat||[];state.chat.push({text:v,time});write(state);addChat(v,time);$('messageInput').value='';});
+function renderList(id,items,empty,kind){const root=$(id);root.innerHTML='';if(!items||!items.length){root.innerHTML='<div class="empty">'+empty+'</div>';return;}items.slice().reverse().forEach(x=>{const el=document.createElement('div');el.className='item';const title=document.createElement('strong');title.textContent=x.title;const p=document.createElement('p');p.textContent=(kind==='event'?x.date+' · '+x.type+' · ':'')+(x.by?'Suggested by '+x.by+' — ':'')+(x.details||x.description||'');const status=document.createElement('div');status.className='tagline';status.textContent='PENDING PARENT APPROVAL · LOCAL PREVIEW';el.append(title,p,status);root.append(el);});}
+$('memoryForm').addEventListener('submit',e=>{e.preventDefault();state.memories=state.memories||[];state.memories.push({title:$('memoryTitle').value.trim(),by:$('memoryBy').value.trim(),description:$('memoryDescription').value.trim()});write(state);renderList('memoryList',state.memories,'No sample memories submitted yet.','memory');e.target.reset();});
+$('announcementForm').addEventListener('submit',e=>{e.preventDefault();state.announcements=state.announcements||[];state.announcements.push({title:$('announcementTitle').value.trim(),by:$('announcementBy').value.trim(),details:$('announcementDetails').value.trim()});write(state);renderList('announcementList',state.announcements,'No announcement suggestions yet.','announcement');e.target.reset();});
+$('eventForm').addEventListener('submit',e=>{e.preventDefault();state.events=state.events||[];state.events.push({title:$('eventTitle').value.trim(),by:$('eventBy').value.trim(),date:$('eventDate').value,type:$('eventType').value,details:$('eventNotes').value.trim()});write(state);renderList('eventList',state.events,'No event suggestions yet.','event');e.target.reset();});
+renderList('memoryList',state.memories,'No sample memories submitted yet.','memory');renderList('announcementList',state.announcements,'No announcement suggestions yet.','announcement');renderList('eventList',state.events,'No event suggestions yet.','event');
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+</script></body></html>
