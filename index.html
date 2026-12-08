@@ -198,4 +198,87 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.
   font-weight: bold;
   width: 100%;
 }
+</style><section class="dashboard">
+  <h1>👑 FAMILY DASHBOARD</h1>
+  <p>ONE FAMILY. ONE CONNECTION. FOREVER.</p>
+
+  <div class="dashboard-grid">
+    <div class="dash-card">
+      <h2>💬 Family Chat</h2>
+      <p>Our family conversations</p>
+      <button onclick="demo('Family Chat')">OPEN CHAT</button>
+    </div>
+
+    <div class="dash-card">
+      <h2>📸 Family Memories</h2>
+      <p>Photos and special moments</p>
+      <button onclick="demo('Family Memories')">OPEN MEMORIES</button>
+    </div>
+
+    <div class="dash-card">
+      <h2>📅 Family Calendar</h2>
+      <p>Birthdays and family events</p>
+      <button onclick="demo('Family Calendar')">OPEN CALENDAR</button>
+    </div>
+
+    <div class="dash-card">
+      <h2>📢 Announcements</h2>
+      <p>Important family news</p>
+      <button onclick="demo('Announcements')">OPEN NEWS</button>
+    </div>
+
+    <div class="dash-card">
+      <h2>📚 Family Library</h2>
+      <p>Family values and information</p>
+      <button onclick="demo('Family Library')">OPEN LIBRARY</button>
+    </div>
+
+    <div class="dash-card">
+      <h2>📞 Family Calls</h2>
+      <p>Voice and video calls</p>
+      <button onclick="demo('Family Calls')">OPEN CALLS</button>
+    </div>
+  </div>
+</section>
+
+<style>
+.dashboard {
+  background: #080808;
+  color: #d4af37;
+  text-align: center;
+  padding: 35px 15px;
+}
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 15px;
+  max-width: 900px;
+  margin: 25px auto;
+}
+.dash-card {
+  border: 1px solid #d4af37;
+  border-radius: 14px;
+  padding: 20px;
+  background: #151515;
+}
+.dash-card h2 {
+  font-size: 20px;
+}
+.dash-card p {
+  color: #ddd;
+}
+.dash-card button {
+  background: #d4af37;
+  color: #080808;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 7px;
+  font-weight: bold;
+}
 </style>
+
+<script>
+function demo(section) {
+  alert(section + " is coming soon! This is currently a demo.");
+}
+</script>
