@@ -1,7 +1,217 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>KISINGO FAMILY</title>
+
+<style>
+:root {
+  --gold:#d4af37;
+  --lightgold:#f5df91;
+  --black:#080808;
+  --panel:rgba(15,15,15,.91);
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  color:white;
+  background:#080808 url("barak-background.png") center/cover fixed no-repeat;
+}
+button,input,textarea { font:inherit; }
+button {
+  cursor:pointer;
+  border:1px solid var(--gold);
+  border-radius:12px;
+  padding:12px 18px;
+  background:linear-gradient(135deg,#f5df91,#b58a20);
+  color:#080808;
+  font-weight:bold;
+}
+input,textarea {
+  width:100%;
+  padding:13px;
+  margin:7px 0 12px;
+  color:white;
+  background:#171717;
+  border:1px solid #80651d;
+  border-radius:10px;
+}
+textarea { min-height:90px; resize:vertical; }
+h1,h2,h3 { color:var(--lightgold); }
+.gold { color:var(--gold); }
+.hidden { display:none!important; }
+
+/* WELCOME SCREEN */
+#welcome-screen {
+  position:fixed;
+  inset:0;
+  z-index:99999;
+  height:100vh;
+  height:100dvh;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:12px;
+  text-align:center;
+  background:
+    linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.84)),
+    url("barak-background.png") center/cover no-repeat,
+    #080808;
+}
+.welcome-card {
+  width:100%;
+  max-width:480px;
+  max-height:100%;
+  overflow:hidden;
+  padding:clamp(12px,3vh,25px);
+  border:1px solid var(--gold);
+  border-radius:22px;
+  background:rgba(5,5,5,.78);
+  box-shadow:0 0 30px #d4af3750;
+  backdrop-filter:blur(5px);
+}
+.crown { font-size:32px; }
+.welcome-card h1 {
+  margin:5px 0;
+  font-size:clamp(23px,6vw,35px);
+  letter-spacing:2px;
+}
+.welcome-card h2 { font-size:clamp(18px,5vw,25px); }
+.welcome-card p {
+  font-size:clamp(12px,3.5vw,15px);
+  line-height:1.45;
+  margin:9px 0;
+}
+.welcome-card h3 {
+  font-size:14px;
+  color:var(--gold);
+}
+.signature {
+  color:var(--gold);
+  font-weight:bold;
+  letter-spacing:1px;
+}
+.slogan {
+  color:var(--lightgold);
+  font-size:11px!important;
+  font-weight:bold;
+  letter-spacing:1px;
+}
+.enter-button {
+  width:100%;
+  margin-top:8px;
+  padding:14px;
+  border-radius:30px;
+}
+
+/* MAIN WEBSITE */
+#main-app {
+  min-height:100vh;
+  background:linear-gradient(rgba(0,0,0,.82),rgba(0,0,0,.92));
+}
+header {
+  position:sticky;
+  top:0;
+  z-index:100;
+  padding:15px;
+  text-align:center;
+  background:rgba(0,0,0,.96);
+  border-bottom:1px solid var(--gold);
+}
+header h2 { margin:0; letter-spacing:2px; }
+header small { color:var(--gold); }
+nav {
+  display:flex;
+  gap:8px;
+  padding:12px;
+  overflow-x:auto;
+  background:#101010;
+  border-bottom:1px solid #574517;
+}
+nav button {
+  flex-shrink:0;
+  padding:10px 13px;
+  border-radius:25px;
+  background:#171717;
+  color:var(--lightgold);
+}
+main {
+  width:100%;
+  max-width:850px;
+  margin:auto;
+  padding:15px;
+}
+.section {
+  display:none;
+  scroll-margin-top:90px;
+}
+.section.active { display:block; }
+.panel {
+  padding:17px;
+  margin:13px 0;
+  border:1px solid #8e7023;
+  border-radius:17px;
+  background:var(--panel);
+  box-shadow:0 5px 20px #0008;
+  backdrop-filter:blur(7px);
+}
+.panel h2 { margin-top:0; }
+.item {
+  padding:12px;
+  margin:10px 0;
+  border-left:3px solid var(--gold);
+  border-radius:8px;
+  background:#202020;
+  overflow-wrap:anywhere;
+}
+.item small { color:var(--lightgold); }
+.empty {
+  color:#aaa;
+  text-align:center;
+  padding:18px;
+}
+.wide { width:100%; }
+.danger {
+  background:#401919;
+  border-color:#a44;
+  color:white;
+}
+footer {
+  padding:28px 12px;
+  text-align:center;
+  color:var(--gold);
+  border-top:1px solid var(--gold);
+  font-weight:bold;
+  letter-spacing:1.5px;
+  font-size:12px;
+}
+footer small {
+  display:block;
+  margin-top:8px;
+  color:#aaa;
+  letter-spacing:0;
+}
+@media(max-height:650px) {
+  .welcome-card { padding:9px; }
+  .welcome-card p { margin:5px 0; }
+  .crown { font-size:24px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- FIRST SCREEN -->
 <div id="welcome-screen">
   <div class="welcome-card">
-    <h1>👑 KISINGO FAMILY</h1>
+    <div class="crown">👑</div>
+    <h1>KISINGO FAMILY</h1>
     <h2>WELCOME HOME ❤️</h2>
 
     <p>Dear Mum, Dad and my lovely family,</p>
@@ -9,1116 +219,271 @@
     <p>
       I created this special family space as a
       New Year gift. A place for us to stay
-      connected, share memories and grow closer.
+      connected, share memories, celebrate
+      achievements and grow closer together.
     </p>
 
-    <h3>My New Year surprise for you!</h3>
-    <h2>ABDULRAHIM BARAK KISINGO</h2>
+    <h3>💬 MY LITTLE SURPRISE FOR YOU</h3>
 
-    <p>ONE FAMILY. ONE CONNECTION. FOREVER.</p>
-/* BARAK BACKGROUND — KISINGO FAMILY */
-body {
-  background-image:
-    linear-gradient(rgba(0,0,0,.78), rgba(0,0,0,.88)),
-    url("barak-background.png");
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed;
-  background-repeat: no-repeat;
-  background-color: #050505;
-}
+    <p>
+      I SHOULD SURPRISE OUR FAMILY
+      WITH AN APP AS THE HAPPY NEW YEAR GIFT!
+    </p>
 
-/* Keep panels luxurious and readable */
-.welcome-card,
-.card,
-section,
-.panel,
-.modal {
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-}
-    
+    <p class="signature">
+      ABDULRAHIM BARAK KISINGO
+    </p>
 
-    <button onclick="document.getElementById('welcome-screen').style.display='none'">
+    <p class="slogan">
+      ONE FAMILY. ONE CONNECTION. FOREVER.
+    </p>
+
+    <button class="enter-button" onclick="enterFamily()">
       ENTER FAMILY ❤️
     </button>
   </div>
 </div>
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080808">
-<title>KISINGO FAMILY</title>.site-footer {
-  text-align: center;
-  padding: 25px 12px;
-  margin-top: 35px;
-  color: #D4AF37;
-  font-size: 13px;
-  font-weight: bold;
-  letter-spacing: 2px;
-  border-top: 1px solid #D4AF37;
-  text-shadow: 0 0 8px rgba(212, 175, 55, 0.5)
-<style>
-:root {
-  --gold: #f5d675;
-  --gold2: #bd8b25;
-  --bg: #050505;
-  --panel: rgba(24, 22, 17, .82);
-  --muted: #bdb6a5;
-}
-
-* {
-  box-sizing: border-box;
-  scroll-behavior: smooth;
-}
-
-body {
-  <footer class="site-footer">
-  <p>MADE BY ABDULRAHIM BARAK KISINGO</p>
-</footer>
-  margin: 0;
-  color: #fff;
-  font-family: Arial, sans-serif;
-  background:
-    radial-gradient(ellipse at 10% 10%, rgba(190,137,30,.19), transparent 35%),
-    radial-gradient(ellipse at 90% 35%, rgba(255,208,92,.12), transparent 32%),
-    radial-gradient(ellipse at 50% 100%, rgba(158,110,20,.15), transparent 40%),
-    #050505;
-  background-attachment: fixed;
-  overflow-x: hidden;
-}
-
-header {
-  position: relative;
-  overflow: hidden;
-  text-align: center;
-  padding: 48px 15px 38px;
-  background:
-    linear-gradient(130deg, #050505, #17130a, #030303);
-  border-bottom: 1px solid var(--gold2);
-  box-shadow: 0 8px 35px rgba(212,175,55,.12);
-}
-
-header::before {
-  content: "";
-  position: absolute;
-  width: 280px;
-  height: 280px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255,210,90,.22), transparent 70%);
-  top: -180px;
-  left: calc(50% - 140px);
-  pointer-events: none;
-}
-
-header h1 {
-  position: relative;
-  color: var(--gold);
-  letter-spacing: 3px;
-  font-size: clamp(25px, 6vw, 39px);
-  text-shadow: 0 0 18px rgba(245,214,117,.45);
-}
-
-header p {
-  color: #eee4ca;
-  letter-spacing: 1.5px;
-}
-
-nav {
-  display: flex;
-  gap: 9px;
-  overflow-x: auto;
-  padding: 13px;
-  background: rgba(8,8,8,.88);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  position: sticky;
-  top: 0;
-  z-index: 5;
-  border-bottom: 1px solid rgba(245,214,117,.25);
-  scrollbar-width: thin;
-}
-
-nav a {
-  color: var(--gold);
-  text-decoration: none;
-  white-space: nowrap;
-  border: 1px solid rgba(245,214,117,.4);
-  border-radius: 30px;
-  padding: 11px 16px;
-  font-size: 13px;
-  background: linear-gradient(145deg, #242016, #090909);
-  transition: .25s ease;
-}
-
-nav a:hover {
-  background: linear-gradient(120deg, #f5d675, #a87919);
-  color: #080808;
-  box-shadow: 0 0 18px rgba(245,214,117,.35);
-}
-
-main {
-  max-width: 900px;
-  margin: auto;
-  padding: 18px;
-}
-
-section {
-  position: relative;
-  overflow: hidden;
-  background:
-    linear-gradient(145deg, rgba(37,32,21,.88), rgba(12,12,12,.94));
-  border: 1px solid rgba(212,175,55,.35);
-  border-radius: 22px;
-  padding: 22px;
-  margin: 22px 0;
-  scroll-margin-top: 80px;
-  box-shadow:
-    0 12px 35px rgba(0,0,0,.45),
-    inset 0 1px 0 rgba(255,255,255,.04);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-}
-
-section::before {
-  content: "";
-  position: absolute;
-  top: -95px;
-  right: -90px;
-  width: 190px;
-  height: 190px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(222,174,60,.13), transparent 70%);
-  pointer-events: none;
-}
-
-h2, h3 {
-  color: var(--gold);
-}
-
-h2 {
-  letter-spacing: 1px;
-}
-
-input, textarea, select {
-  display: block;
-  width: 100%;
-  padding: 14px;
-  margin: 11px 0;
-  border-radius: 12px;
-  border: 1px solid rgba(212,175,55,.4);
-  background: rgba(5,5,5,.82);
-  color: white;
-  font-size: 15px;
-  outline: none;
-  transition: .25s ease;
-}
-
-input:focus, textarea:focus, select:focus {
-  border-color: var(--gold);
-  box-shadow: 0 0 0 3px rgba(212,175,55,.12);
-}
-
-input::placeholder, textarea::placeholder {
-  color: #aaa18c;
-}
-
-textarea {
-  min-height: 95px;
-  resize: vertical;
-}
-
-button {
-  background: linear-gradient(120deg, #fff0ae, #d4af37 48%, #9d701c);
-  color: #100d05;
-  border: 1px solid #f9df91;
-  padding: 13px 18px;
-  border-radius: 12px;
-  font-weight: 800;
-  cursor: pointer;
-  margin: 5px 0;
-  box-shadow: 0 5px 18px rgba(212,175,55,.16);
-  transition: transform .2s, box-shadow .2s;
-}
-
-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(212,175,55,.28);
-}
-
-button:active {
-  transform: scale(.98);
-}
-
-button.full {
-  width: 100%;
-}
-
-button.secondary {
-  background: linear-gradient(145deg, #26231b, #090909);
-  color: var(--gold);
-  border: 1px solid var(--gold2);
-  box-shadow: none;
-}
-
-.card {
-  background: linear-gradient(145deg, rgba(42,36,24,.88), rgba(12,12,12,.94));
-  border: 1px solid rgba(212,175,55,.3);
-  border-radius: 16px;
-  padding: 16px;
-  margin: 12px 0;
-  overflow-wrap: anywhere;
-  box-shadow: 0 7px 20px rgba(0,0,0,.25);
-}
-
-.card img {
-  width: 85px;
-  height: 85px;
-  object-fit: cover;
-  border-radius: 50%;
-  border: 2px solid var(--gold);
-  box-shadow: 0 0 15px rgba(212,175,55,.2);
-}
-
-.gold {
-  color: var(--gold);
-}
-
-.small {
-  font-size: 12px;
-  color: var(--muted);
-}
-
-.status {
-  color: var(--gold);
-  font-size: 13px;
-}
-
-footer {
-  text-align: center;
-  padding: 35px 18px;
-  color: var(--gold);
-  background: linear-gradient(145deg, #151109, #030303);
-  border-top: 1px solid var(--gold2);
-}
-
-.preview {
-  max-width: 130px;
-  max-height: 130px;
-  object-fit: cover;
-  border: 2px solid var(--gold);
-  border-radius: 50%;
-  display: block;
-  margin: 10px 0;
-  box-shadow: 0 0 20px rgba(212,175,55,.2);
-}
-
-hr {
-  border: 0;
-  border-top: 1px solid rgba(212,175,55,.25);
-  margin: 22px 0;
-}
-
-label {
-  color: var(--gold);
-  font-size: 13px;
-}
-
-::selection {
-  background: var(--gold);
-  color: #000;
-}
-
-@media (max-width: 600px) {
-  main {
-    padding: 10px;
-  }
-
-  section {
-    padding: 17px;
-    margin: 15px 0;
-    border-radius: 18px;
-  }
-
-  header {
-    padding: 35px 12px;
-  }
-}
-  
-:root {
-  --gold:#d4af37;
-  --bg:#080808;
-  --panel:#171717;
-  --muted:#aaa;
-}
-* {box-sizing:border-box}
-body {
-  margin:0;background:var(--bg);color:#fff;
-  font-family:Arial,sans-serif;
-}
-header {
-  text-align:center;padding:25px 12px;
-  background:#000;border-bottom:2px solid var(--gold);
-}
-header h1 {color:var(--gold);letter-spacing:2px}
-header p {color:#ddd}
-nav {
-  display:flex;gap:8px;overflow-x:auto;padding:12px;
-  background:#141414;position:sticky;top:0;z-index:5;
-}
-nav a {
-  color:var(--gold);text-decoration:none;white-space:nowrap;
-  border:1px solid #70591f;border-radius:8px;padding:10px;
-  font-size:13px;
-}
-main {max-width:850px;margin:auto;padding:14px}
-section {
-  background:var(--panel);border:1px solid #70591f;
-  border-radius:14px;padding:18px;margin:18px 0;
-  scroll-margin-top:75px;
-}
-h2,h3 {color:var(--gold)}
-input,textarea,select {
-  display:block;width:100%;padding:12px;margin:9px 0;
-  border-radius:8px;border:1px solid #80652a;
-  background:#222;color:white;font-size:15px;
-}
-textarea {min-height:85px}
-button {
-  background:var(--gold);color:#111;border:0;
-  padding:12px 15px;border-radius:8px;
-  font-weight:bold;cursor:pointer;margin:5px 0;
-}
-button.full {width:100%}
-button.secondary {background:#333;color:var(--gold);border:1px solid var(--gold)}
-.card {
-  background:#222;border:1px solid #57451d;
-  border-radius:10px;padding:13px;margin:10px 0;
-  overflow-wrap:anywhere;
-}
-.card img {
-  width:85px;height:85px;object-fit:cover;
-  border-radius:50%;border:2px solid var(--gold);
-}
-.gold {color:var(--gold)}
-.small {font-size:12px;color:var(--muted)}
-.status {color:var(--gold);font-size:13px}
-footer {
-  text-align:center;padding:25px;color:var(--gold);
-  border-top:1px solid #70591f;
-}
-.preview {
-  max-width:130px;max-height:130px;
-  object-fit:cover;border:2px solid var(--gold);
-  border-radius:50%;display:block;margin:10px 0;
-}
-</style>
-</head>
-<body>
+<!-- MAIN FAMILY WEBSITE -->
+<div id="main-app" class="hidden">
 
 <header>
-  <h1>👑 KISINGO FAMILY</h1>
-  <p>ONE FAMILY. ONE CONNECTION. FOREVER.</p>
-  <p class="small">OUR FAMILY • OUR MEMORIES • OUR FUTURE</p>
+  <h2>👑 KISINGO FAMILY</h2>
+  <small>ONE FAMILY. ONE CONNECTION. FOREVER.</small>
 </header>
 
 <nav>
-  <a href="#home">Home</a>
-  <a href="#account">Account</a>
-  <a href="#profile">My Profile</a>
-  <a href="#directory">Members</a>
-  <a href="#chat">Chat</a>
-  <a href="#memories">Memories</a>
-  <a href="#calendar">Calendar</a>
-  <a href="#announcements">News</a>
-  <a href="#library">Library</a>
-  <a href="#gallery">Gallery</a>
-  <a href="#notifications">Alerts</a>
-  <a href="#admin">Parents</a>
+  <button onclick="showSection('home')">🏠 Home</button>
+  <button onclick="showSection('messages')">💬 Messages</button>
+  <button onclick="showSection('memories')">📸 Memories</button>
+  <button onclick="showSection('library')">📚 Library</button>
+  <button onclick="showSection('calendar')">📅 Calendar</button>
+  <button onclick="showSection('announcements')">📢 Announcements</button>
+  <button onclick="showSection('about')">ℹ️ About</button>
 </nav>
 
 <main>
 
-<section id="home">
-  <h2>🏠 FAMILY DASHBOARD</h2>
-  <p id="welcome">Welcome to KISINGO FAMILY.</p>
-  <div class="card">
-    <h3>❤️ One Family</h3>
-    <p>Staying connected, sharing memories and supporting one another.</p>
+<!-- HOME -->
+<section id="home" class="section active">
+  <div class="panel">
+    <h1>Welcome, Kisingo Family! ❤️</h1>
+    <p>This is our special place to stay connected, remember special moments and celebrate together.</p>
+    <h3 class="gold">ONE FAMILY. ONE CONNECTION. FOREVER.</h3>
   </div>
-  <h3>Latest family updates</h3>
-  <div id="homeUpdates">No updates yet.</div>
+
+  <div class="panel">
+    <h2>🌟 Family Spaces</h2>
+    <p>Visit our family messages, memories, library, calendar and announcements.</p>
+    <button class="wide" onclick="showSection('messages')">OPEN FAMILY MESSAGES</button>
+  </div>
+
+  <div class="panel">
+    <h2>❤️ A Message to Our Family</h2>
+    <p>Family is a gift. Let us support one another, celebrate together and make beautiful memories.</p>
+  </div>
 </section>
 
-<section id="account">
-  <h2>🔐 MEMBER REGISTRATION</h2>
-  <input id="regName" placeholder="Full name">
-  <select id="regRole">
-    <option value="">Choose family role</option>
-    <option>Mother</option><option>Father</option>
-    <option>Son</option><option>Daughter</option>
-    <option>Other family member</option>
-  </select>
-  <button class="full" onclick="registerMember()">SUBMIT REGISTRATION</button>
-  <p id="regStatus" class="status"></p>
-  <hr>
-  <h3>Login demo</h3>
-  <input id="loginName" placeholder="Registered full name">
-  <button class="full" onclick="loginMember()">LOGIN</button>
-  <button class="secondary" onclick="logout()">LOG OUT</button>
-  <p id="accountStatus" class="status"></p>
-  <p class="small">Demo only: this does not provide secure accounts or passwords.</p>
+<!-- MESSAGES -->
+<section id="messages" class="section">
+  <div class="panel">
+    <h2>💬 Family Messages</h2>
+    <label>Your display name</label>
+    <input id="message-name" placeholder="Enter your name">
+    <label>Your message</label>
+    <textarea id="message-text" placeholder="Write a family message..."></textarea>
+    <button class="wide" onclick="addItem('messages','message-name','message-text')">SEND MESSAGE</button>
+    <div id="messages-list"></div>
+  </div>
 </section>
 
-<section id="profile">
-  <h2>👤 MY PROFILE</h2>
-  <input id="profileName" placeholder="Display name">
-  <input id="profileBio" placeholder="A little about me">
-  <label>Profile picture (up to 7 MB)</label>
-  <input id="profilePhoto" type="file" accept="image/*">
-  <img id="profilePreview" class="preview" alt="Profile preview">
-  <button class="full" onclick="saveProfile()">SAVE PROFILE</button>
-  <p id="profileStatus" class="status"></p>
+<!-- MEMORIES -->
+<section id="memories" class="section">
+  <div class="panel">
+    <h2>📸 Family Memories</h2>
+    <p>Save special family moments and stories.</p>
+    <input id="memory-title" placeholder="Memory title">
+    <textarea id="memory-text" placeholder="Write about this memory..."></textarea>
+    <button class="wide" onclick="addItem('memories','memory-title','memory-text')">SAVE MEMORY</button>
+    <div id="memories-list"></div>
+  </div>
 </section>
 
-<section id="directory">
-  <h2>👨‍👩‍👧‍👦 FAMILY DIRECTORY</h2>
-  <input id="memberName" placeholder="Member name">
-  <select id="memberRole">
-    <option value="">Family role</option>
-    <option>Mother</option><option>Father</option>
-    <option>Son</option><option>Daughter</option>
-    <option>Other family member</option>
-  </select>
-  <textarea id="memberBio" placeholder="Short introduction"></textarea>
-  <input id="memberPhoto" type="file" accept="image/*">
-  <button class="full" onclick="addMember()">ADD MEMBER PROFILE</button>
-  <input id="memberSearch" placeholder="Search members..." oninput="renderMembers()">
-  <div id="memberList"></div>
+<!-- LIBRARY -->
+<section id="library" class="section">
+  <div class="panel">
+    <h2>📚 Family Library</h2>
+    <p>Save useful family notes and information.</p>
+    <input id="library-title" placeholder="Note title">
+    <textarea id="library-text" placeholder="Write your family note..."></textarea>
+    <button class="wide" onclick="addItem('library','library-title','library-text')">SAVE TO LIBRARY</button>
+    <div id="library-list"></div>
+  </div>
 </section>
 
-<section id="chat">
-  <h2>💬 FAMILY CHAT DEMO</h2>
-  <div id="chatMessages"></div>
-  <input id="chatName" placeholder="Your display name">
-  <textarea id="chatText" placeholder="Write a message"></textarea>
-  <button class="full" onclick="sendChat()">SEND MESSAGE</button>
+<!-- CALENDAR -->
+<section id="calendar" class="section">
+  <div class="panel">
+    <h2>📅 Family Calendar</h2>
+    <p>Add birthdays, celebrations and family events.</p>
+    <input id="calendar-title" placeholder="Event name">
+    <label>Event date</label>
+    <input id="calendar-date" type="date">
+    <textarea id="calendar-text" placeholder="Event details (optional)"></textarea>
+    <button class="wide" onclick="addEvent()">ADD FAMILY EVENT</button>
+    <div id="calendar-list"></div>
+  </div>
 </section>
 
-<section id="memories">
-  <h2>📸 FAMILY MEMORIES</h2>
-  <input id="memoryTitle" placeholder="Memory title">
-  <textarea id="memoryCaption" placeholder="Memory description"></textarea>
-  <button class="full" onclick="addMemory()">SUBMIT MEMORY</button>
-  <div id="memoryList"></div>
+<!-- ANNOUNCEMENTS -->
+<section id="announcements" class="section">
+  <div class="panel">
+    <h2>📢 Family Announcements</h2>
+    <p>Write important family updates.</p>
+    <input id="announcement-title" placeholder="Announcement title">
+    <textarea id="announcement-text" placeholder="Write your announcement..."></textarea>
+    <button class="wide" onclick="addItem('announcements','announcement-title','announcement-text')">POST ANNOUNCEMENT</button>
+    <div id="announcements-list"></div>
+  </div>
 </section>
 
-<section id="calendar">
-  <h2>📅 FAMILY CALENDAR</h2>
-  <input id="eventName" placeholder="Event name">
-  <select id="eventType">
-    <option>Birthday</option><option>Anniversary</option>
-    <option>School event</option><option>Family meeting</option>
-    <option>Celebration</option>
-  </select>
-  <input id="eventDate" type="date">
-  <button class="full" onclick="addEvent()">SUBMIT EVENT</button>
-  <div id="eventList"></div>
-</section>
-
-<section id="announcements">
-  <h2>📢 FAMILY ANNOUNCEMENTS</h2>
-  <input id="newsTitle" placeholder="Announcement title">
-  <textarea id="newsMessage" placeholder="Announcement message"></textarea>
-  <button class="full" onclick="addAnnouncement()">SUBMIT ANNOUNCEMENT</button>
-  <div id="newsList"></div>
-</section>
-
-<section id="library">
-  <h2>📚 FAMILY LIBRARY</h2>
-  <select id="libCategory">
-    <option>Family Rules</option><option>Family Values</option>
-    <option>Family Guidance</option><option>Family Notes</option>
-  </select>
-  <input id="libTitle" placeholder="Note title">
-  <textarea id="libContent" placeholder="Write a note"></textarea>
-  <button class="full" onclick="addLibrary()">SAVE NOTE</button>
-  <div id="libraryList"></div>
-</section>
-
-<section id="gallery">
-  <h2>🖼️ FAMILY PHOTO GALLERY</h2>
-  <input id="galleryCaption" placeholder="Photo caption">
-  <label>Choose a photo (up to 7 MB)</label>
-  <input id="galleryPhoto" type="file" accept="image/*">
-  <button class="full" onclick="addGalleryPhoto()">ADD PHOTO</button>
-  <div id="galleryList"></div>
-</section>
-
-<section id="notifications">
-  <h2>🔔 FAMILY NOTIFICATIONS</h2>
-  <div id="notificationList"></div>
-  <button class="full" onclick="renderNotifications()">REFRESH</button>
-</section>
-
-<section id="admin">
-  <h2>👑 PARENT CONTROL CENTRE</h2>
-  <p>MUM & DAD ADMINISTRATION DEMO</p>
-  <h3>Registration requests</h3>
-  <div id="adminUsers"></div>
-  <h3>Calendar requests</h3>
-  <div id="adminEvents"></div>
-  <h3>Announcements</h3>
-  <div id="adminNews"></div>
-  <h3>Memories</h3>
-  <div id="adminMemories"></div>
-  <h3>Library notes</h3>
-  <div id="adminLibrary"></div>
-  <p class="small">This demo panel is not password-protected. Approval buttons are not secure parent permissions.</p>
+<!-- ABOUT -->
+<section id="about" class="section">
+  <div class="panel">
+    <h2>👑 About KISINGO FAMILY</h2>
+    <p>KISINGO FAMILY is a special family project created to bring our family together.</p>
+    <p><strong class="gold">Created by:</strong> ABDULRAHIM BARAK KISINGO</p>
+    <p><strong class="gold">Purpose:</strong> Connection, love, memories and togetherness.</p>
+    <p><strong class="gold">Our slogan:</strong> ONE FAMILY. ONE CONNECTION. FOREVER.</p>
+  </div>
 </section>
 
 </main>
 
 <footer>
-  <h2>👑 KISINGO FAMILY</h2>
-  <p>ONE FAMILY. ONE CONNECTION. FOREVER.</p>
-  <p>Designed for the Kisingo Family.</p>
-  <p>© 2027 KISINGO FAMILY</p>
+  MADE BY ABDULRAHIM BARAK KISINGO
+  <small>ONE FAMILY. ONE CONNECTION. FOREVER. 👑</small>
 </footer>
 
+</div>
+
 <script>
-function getData(key) {
+const storagePrefix = "kisingo_family_";
+
+function enterFamily() {
+  document.getElementById("welcome-screen").style.display = "none";
+  document.getElementById("main-app").classList.remove("hidden");
+  document.body.style.overflow = "auto";
+  showSection("home");
+}
+
+function showSection(id) {
+  document.querySelectorAll(".section").forEach(section => {
+    section.classList.remove("active");
+  });
+  const selected = document.getElementById(id);
+  if (selected) {
+    selected.classList.add("active");
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+}
+
+function getItems(type) {
   try {
-    return JSON.parse(localStorage.getItem(key) || "[]");
-  } catch (error) {
+    return JSON.parse(localStorage.getItem(storagePrefix + type)) || [];
+  } catch(e) {
     return [];
   }
 }
 
-function saveData(key, data) {
-  try {
-    localStorage.setItem(key, JSON.stringify(data));
-    return true;
-  } catch (error) {
-    alert("Browser storage is full. Try a smaller photo or remove old demo data.");
-    return false;
-  }
+function saveItems(type, items) {
+  localStorage.setItem(storagePrefix + type, JSON.stringify(items));
 }
 
 function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, c => ({
-    "&":"&amp;", "<":"&lt;", ">":"&gt;",
-    '"':"&quot;", "'":"&#39;"
-  })[c]);
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[char]);
 }
 
-function makeCard(title, body, extra="") {
-  return `<div class="card"><b class="gold">${escapeHTML(title)}</b>
-    <p>${escapeHTML(body)}</p>${extra}</div>`;
-}
+function addItem(type, titleId, textId) {
+  const title = document.getElementById(titleId).value.trim();
+  const content = document.getElementById(textId).value.trim();
 
-// Registration and login demonstration
-
-function registerMember() {
-  const name = document.getElementById("regName").value.trim();
-  const role = document.getElementById("regRole").value;
-  if (!name || !role) return alert("Enter your name and role.");
-
-  const users = getData("kfUsers");
-  if (users.some(u => u.name.toLowerCase() === name.toLowerCase())) {
-    return alert("That name is already registered in this demo.");
+  if (!title || !content) {
+    alert("Please fill in both fields.");
+    return;
   }
 
-  users.push({name, role, status:"Pending"});
-  if (saveData("kfUsers", users)) {
-    document.getElementById("regStatus").textContent =
-      "Registration request submitted for parent review.";
-    document.getElementById("regName").value = "";
-    renderAll();
-  }
+  const items = getItems(type);
+  items.unshift({
+    title:title,
+    content:content,
+    date:new Date().toLocaleString()
+  });
+
+  saveItems(type,items);
+  document.getElementById(titleId).value = "";
+  document.getElementById(textId).value = "";
+  renderItems(type);
 }
-
-function loginMember() {
-  const name = document.getElementById("loginName").value.trim();
-  const user = getData("kfUsers").find(
-    u => u.name.toLowerCase() === name.toLowerCase()
-  );
-  if (!user) return alert("Member not found.");
-  if (user.status !== "Approved") {
-    return alert("Your demo registration is still awaiting approval.");
-  }
-  localStorage.setItem("kfCurrentUser", user.name);
-  document.getElementById("welcome").textContent = "Welcome, " + user.name + "!";
-  document.getElementById("accountStatus").textContent = "Demo login successful.";
-}
-
-function logout() {
-  localStorage.removeItem("kfCurrentUser");
-  document.getElementById("welcome").textContent = "Welcome to KISINGO FAMILY.";
-  document.getElementById("accountStatus").textContent = "Logged out.";
-}
-
-// Chat demonstration
-
-function sendChat() {
-  const name = document.getElementById("chatName").value.trim();
-  const message = document.getElementById("chatText").value.trim();
-  if (!name || !message) return alert("Enter your name and message.");
-
-  const chats = getData("kfChats");
-  chats.push({name, message, date:new Date().toLocaleString()});
-  if (saveData("kfChats", chats)) {
-    document.getElementById("chatText").value = "";
-    renderChat();
-  }
-}
-
-function renderChat() {
-  const chats = getData("kfChats");
-  document.getElementById("chatMessages").innerHTML = chats.map(c =>
-    makeCard(c.name + " · " + c.date, c.message)
-  ).join("") || "<p>No messages yet.</p>";
-}
-
-// Memories
-
-function addMemory() {
-  const title = document.getElementById("memoryTitle").value.trim();
-  const caption = document.getElementById("memoryCaption").value.trim();
-  if (!title || !caption) return alert("Enter a title and description.");
-
-  const items = getData("kfMemories");
-  items.push({title, caption, approval:"Pending"});
-  if (saveData("kfMemories", items)) {
-    document.getElementById("memoryTitle").value = "";
-    document.getElementById("memoryCaption").value = "";
-    renderAll();
-  }
-}
-
-// Calendar
 
 function addEvent() {
-  const name = document.getElementById("eventName").value.trim();
-  const type = document.getElementById("eventType").value;
-  const date = document.getElementById("eventDate").value;
-  if (!name || !date) return alert("Enter an event name and date.");
+  const title = document.getElementById("calendar-title").value.trim();
+  const date = document.getElementById("calendar-date").value;
+  const content = document.getElementById("calendar-text").value.trim();
 
-  const events = getData("kfEvents");
-  events.push({name, type, date, approval:"Pending"});
-  if (saveData("kfEvents", events)) {
-    document.getElementById("eventName").value = "";
-    document.getElementById("eventDate").value = "";
-    renderAll();
-  }
-}
-
-// Announcements
-
-function addAnnouncement() {
-  const title = document.getElementById("newsTitle").value.trim();
-  const message = document.getElementById("newsMessage").value.trim();
-  if (!title || !message) return alert("Enter a title and message.");
-
-  const news = getData("kfNews");
-  news.push({title, message, approval:"Pending"});
-  if (saveData("kfNews", news)) {
-    document.getElementById("newsTitle").value = "";
-    document.getElementById("newsMessage").value = "";
-    renderAll();
-  }
-}
-
-// Library
-
-function addLibrary() {
-  const category = document.getElementById("libCategory").value;
-  const title = document.getElementById("libTitle").value.trim();
-  const content = document.getElementById("libContent").value.trim();
-  if (!title || !content) return alert("Enter a title and note.");
-
-  const notes = getData("kfLibrary");
-  notes.push({category, title, content, approval:"Pending"});
-  if (saveData("kfLibrary", notes)) {
-    document.getElementById("libTitle").value = "";
-    document.getElementById("libContent").value = "";
-    renderAll();
-  }
-}
-  </script>
-  
-<script>
-// IMAGE HANDLING
-// Accepts images up to 7 MB and compresses them for browser storage.
-
-function readFamilyImage(file) {
-  return new Promise((resolve, reject) => {
-    if (!file || !file.type.startsWith("image/")) {
-      reject("Please choose a valid image.");
-      return;
-    }
-
-    if (file.size > 7 * 1024 * 1024) {
-      reject("The picture must be 7 MB or smaller.");
-      return;
-    }
-
-    const reader = new FileReader();
-
-    reader.onload = () => {
-      const img = new Image();
-
-      img.onload = () => {
-        const canvas = document.createElement("canvas");
-        const scale = Math.min(1, 900 / Math.max(img.width, img.height));
-
-        canvas.width = Math.round(img.width * scale);
-        canvas.height = Math.round(img.height * scale);
-
-        const ctx = canvas.getContext("2d");
-        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-
-        resolve(canvas.toDataURL("image/jpeg", 0.75));
-      };
-
-      img.onerror = () => reject("Could not read that picture.");
-      img.src = reader.result;
-    };
-
-    reader.onerror = () => reject("Could not open that picture.");
-    reader.readAsDataURL(file);
-  });
-}
-
-// PROFILE
-
-async function saveProfile() {
-  const name = document.getElementById("profileName").value.trim();
-  const bio = document.getElementById("profileBio").value.trim();
-  const file = document.getElementById("profilePhoto").files[0];
-
-  if (!name) return alert("Enter your display name.");
-
-  let photo = "";
-  try {
-    if (file) photo = await readFamilyImage(file);
-
-    const old = JSON.parse(localStorage.getItem("kfProfile") || "null");
-    if (!photo && old) photo = old.photo || "";
-
-    const profile = {name, bio, photo};
-
-    if (saveData("kfProfile", profile)) {
-      document.getElementById("profileStatus").textContent =
-        "Profile saved on this device.";
-      showProfile();
-    }
-  } catch (error) {
-    alert(error);
-  }
-}
-
-function showProfile() {
-  let profile;
-  try {
-    profile = JSON.parse(localStorage.getItem("kfProfile") || "null");
-  } catch (error) {
-    profile = null;
+  if (!title || !date) {
+    alert("Please enter an event name and date.");
+    return;
   }
 
-  if (!profile) return;
+  const items = getItems("calendar");
+  items.push({title:title, content:content, date:date});
+  items.sort((a,b) => a.date.localeCompare(b.date));
+  saveItems("calendar",items);
 
-  document.getElementById("profileName").value = profile.name || "";
-  document.getElementById("profileBio").value = profile.bio || "";
-
-  const preview = document.getElementById("profilePreview");
-  if (profile.photo) preview.src = profile.photo;
+  document.getElementById("calendar-title").value = "";
+  document.getElementById("calendar-date").value = "";
+  document.getElementById("calendar-text").value = "";
+  renderItems("calendar");
 }
 
-// FAMILY DIRECTORY
+function deleteItem(type,index) {
+  if (!confirm("Delete this item?")) return;
+  const items = getItems(type);
+  items.splice(index,1);
+  saveItems(type,items);
+  renderItems(type);
+}
 
-async function addMember() {
-  const name = document.getElementById("memberName").value.trim();
-  const role = document.getElementById("memberRole").value;
-  const bio = document.getElementById("memberBio").value.trim();
-  const file = document.getElementById("memberPhoto").files[0];
+function renderItems(type) {
+  const container = document.getElementById(type + "-list");
+  if (!container) return;
 
-  if (!name || !role) return alert("Enter a name and family role.");
-
-  const members = getData("kfDirectory");
-  if (members.some(m => m.name.toLowerCase() === name.toLowerCase())) {
-    return alert("That name is already in the directory.");
+  const items = getItems(type);
+  if (!items.length) {
+    container.innerHTML = '<p class="empty">Nothing here yet. Add your first item!</p>';
+    return;
   }
 
-  try {
-    const photo = file ? await readFamilyImage(file) : "";
-    members.push({name, role, bio, photo});
-
-    if (saveData("kfDirectory", members)) {
-      document.getElementById("memberName").value = "";
-      document.getElementById("memberRole").value = "";
-      document.getElementById("memberBio").value = "";
-      document.getElementById("memberPhoto").value = "";
-      renderMembers();
-    }
-  } catch (error) {
-    alert(error);
-  }
+  container.innerHTML = items.map((item,index) => `
+    <div class="item">
+      <strong>${escapeHTML(item.title)}</strong>
+      <p>${escapeHTML(item.content || "")}</p>
+      <small>${escapeHTML(item.date || "")}</small>
+      <p><button class="danger" onclick="deleteItem('${type}',${index})">DELETE</button></p>
+    </div>
+  `).join("");
 }
 
-function renderMembers() {
-  const query = document.getElementById("memberSearch").value
-    .trim().toLowerCase();
-
-  const members = getData("kfDirectory").filter(m =>
-    m.name.toLowerCase().includes(query) ||
-    m.role.toLowerCase().includes(query)
-  );
-
-  const list = document.getElementById("memberList");
-  list.innerHTML = "";
-
-  members.forEach(member => {
-    const card = document.createElement("div");
-    card.className = "card";
-
-    if (member.photo) {
-      const img = document.createElement("img");
-      img.src = member.photo;
-      img.alt = "Family member";
-      card.appendChild(img);
-    }
-
-    const name = document.createElement("h3");
-    name.textContent = member.name;
-
-    const role = document.createElement("p");
-    role.textContent = member.role;
-
-    const bio = document.createElement("p");
-    bio.textContent = member.bio || "";
-
-    card.append(name, role, bio);
-    list.appendChild(card);
-  });
-
-  if (!members.length) list.textContent = "No matching family members.";
-}
-
-// FAMILY GALLERY
-
-async function addGalleryPhoto() {
-  const caption = document.getElementById("galleryCaption").value.trim();
-  const file = document.getElementById("galleryPhoto").files[0];
-
-  if (!file) return alert("Choose a photo first.");
-
-  try {
-    const photo = await readFamilyImage(file);
-    const photos = getData("kfGallery");
-
-    photos.push({
-      caption: caption || "Family photo",
-      photo,
-      date: new Date().toLocaleDateString()
-    });
-
-    if (saveData("kfGallery", photos)) {
-      document.getElementById("galleryCaption").value = "";
-      document.getElementById("galleryPhoto").value = "";
-      renderGallery();
-    }
-  } catch (error) {
-    alert(error);
-  }
-}
-
-function renderGallery() {
-  const list = document.getElementById("galleryList");
-  list.innerHTML = "";
-
-  getData("kfGallery").forEach(item => {
-    const card = document.createElement("div");
-    card.className = "card";
-
-    const img = document.createElement("img");
-    img.src = item.photo;
-    img.alt = "Family gallery photo";
-    img.style.width = "100%";
-    img.style.height = "auto";
-    img.style.borderRadius = "8px";
-
-    const caption = document.createElement("p");
-    caption.textContent = item.caption;
-
-    const date = document.createElement("small");
-    date.textContent = item.date;
-
-    card.append(img, caption, date);
-    list.appendChild(card);
-  });
-
-  if (!list.children.length) list.textContent = "No family photos yet.";
-}
-
-// PARENT DEMONSTRATION APPROVALS
-
-function approveItem(key, index) {
-  const items = getData(key);
-
-  if (!items[index]) return;
-
-  items[index].approval = "Approved";
-
-  if (saveData(key, items)) renderAll();
-}
-
-function renderAdminList(elementId, key, titleField) {
-  const list = document.getElementById(elementId);
-  const items = getData(key);
-
-  list.innerHTML = "";
-
-  items.forEach((item, index) => {
-    const card = document.createElement("div");
-    card.className = "card";
-
-    const title = document.createElement("b");
-    title.textContent = item[titleField] || "Request";
-
-    const status = document.createElement("p");
-    status.textContent = "Status: " + (item.approval || item.status || "Saved");
-
-    card.append(title, status);
-
-    if (item.approval === "Pending" || item.status === "Pending") {
-      const button = document.createElement("button");
-      button.textContent = "Approve";
-      button.onclick = () => {
-        const actualKey = key;
-        const actualItems = getData(actualKey);
-        if (!actualItems[index]) return;
-
-        if (actualKey === "kfUsers") {
-          actualItems[index].status = "Approved";
-        } else {
-          actualItems[index].approval = "Approved";
-        }
-
-        if (saveData(actualKey, actualItems)) renderAll();
-      };
-      card.appendChild(button);
-    }
-
-    list.appendChild(card);
-  });
-
-  if (!items.length) list.textContent = "No submissions yet.";
-}
-
-// CALENDAR, NEWS AND LIBRARY DISPLAY
-
-function renderEvents() {
-  const events = getData("kfEvents").filter(e => e.approval === "Approved");
-  document.getElementById("eventList").innerHTML =
-    events.map(e => makeCard(e.name, e.type + " · " + e.date)).join("") ||
-    "<p>No approved events yet.</p>";
-}
-
-function renderNews() {
-  const news = getData("kfNews").filter(n => n.approval === "Approved");
-  document.getElementById("newsList").innerHTML =
-    news.map(n => makeCard(n.title, n.message)).join("") ||
-    "<p>No approved announcements yet.</p>";
-}
-
-function renderLibrary() {
-  const notes = getData("kfLibrary").filter(n => n.approval === "Approved");
-  document.getElementById("libraryList").innerHTML =
-    notes.map(n => makeCard(n.title, n.category + " · " + n.content)).join("") ||
-    "<p>No approved library notes yet.</p>";
-}
-
-function renderMemories() {
-  const memories = getData("kfMemories").filter(
-    m => m.approval === "Approved"
-  );
-
-  document.getElementById("memoryList").innerHTML =
-    memories.map(m => makeCard(m.title, m.caption)).join("") ||
-    "<p>No approved memories yet.</p>";
-}
-
-// NOTIFICATIONS
-
-function renderNotifications() {
-  const updates = [];
-
-  getData("kfEvents").filter(e => e.approval === "Approved")
-    .forEach(e => updates.push("Calendar: " + e.name + " · " + e.date));
-
-  getData("kfNews").filter(n => n.approval === "Approved")
-    .forEach(n => updates.push("Announcement: " + n.title));
-
-  getData("kfMemories").filter(m => m.approval === "Approved")
-    .forEach(m => updates.push("Memory: " + m.title));
-
-  document.getElementById("notificationList").innerHTML =
-    updates.map(x => makeCard("Family update", x)).join("") ||
-    "<p>No new notifications.</p>";
-}
-
-// DASHBOARD UPDATES
-
-function renderHomeUpdates() {
-  const updates = [
-    ...getData("kfNews").filter(n => n.approval === "Approved")
-      .map(n => "Announcement: " + n.title),
-    ...getData("kfEvents").filter(e => e.approval === "Approved")
-      .map(e => "Event: " + e.name + " · " + e.date)
-  ];
-
-  document.getElementById("homeUpdates").innerHTML =
-    updates.map(x => makeCard("Family update", x)).join("") ||
-    "No updates yet.";
-}
-
-// REFRESH EVERYTHING
-
-function renderAll() {
-  renderChat();
-  renderMembers();
-  renderGallery();
-  renderEvents();
-  renderNews();
-  renderLibrary();
-  renderMemories();
-  renderNotifications();
-  renderHomeUpdates();
-
-  renderAdminList("adminUsers", "kfUsers", "name");
-  renderAdminList("adminEvents", "kfEvents", "name");
-  renderAdminList("adminNews", "kfNews", "title");
-  renderAdminList("adminMemories", "kfMemories", "title");
-  renderAdminList("adminLibrary", "kfLibrary", "title");
-}
-
-// START WEBSITE
-
-const currentUser = localStorage.getItem("kfCurrentUser");
-if (currentUser) {
-  document.getElementById("welcome").textContent =
-    "Welcome, " + currentUser + "!";
-}
-
-showProfile();
-renderAll();
+["messages","memories","library","calendar","announcements"].forEach(renderItems);
 </script>
 
 </body>
-  </html>
-  
+      </html>
   
