@@ -90,4 +90,57 @@ $('announcementForm').addEventListener('submit',e=>{e.preventDefault();state.ann
 $('eventForm').addEventListener('submit',e=>{e.preventDefault();state.events=state.events||[];state.events.push({title:$('eventTitle').value.trim(),by:$('eventBy').value.trim(),date:$('eventDate').value,type:$('eventType').value,details:$('eventNotes').value.trim()});write(state);renderList('eventList',state.events,'No event suggestions yet.','event');e.target.reset();});
 renderList('memoryList',state.memories,'No sample memories submitted yet.','memory');renderList('announcementList',state.announcements,'No announcement suggestions yet.','announcement');renderList('eventList',state.events,'No event suggestions yet.','event');
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
-</script></body></html>
+</script></body></html><section class="login-section">
+  <div class="login-card">
+    <h2>WELCOME HOME</h2>
+    <p>KISINGO FAMILY</p>
+
+    <input type="text" placeholder="Email or username">
+    <input type="password" placeholder="Password">
+
+    <select>
+      <option>Choose account type</option>
+      <option>Parent Administrator</option>
+      <option>Family Member</option>
+    </select>
+
+    <button type="button" onclick="alert('Login is a design preview. Real secure login is not connected yet.')">
+      LOGIN
+    </button>
+
+    <p>ONE FAMILY. ONE CONNECTION. FOREVER.</p>
+  </div>
+</section>
+
+<style>
+.login-section {
+  padding: 35px 15px;
+  background: #080808;
+  color: #d4af37;
+  text-align: center;
+}
+.login-card {
+  max-width: 380px;
+  margin: auto;
+  padding: 25px;
+  border: 1px solid #d4af37;
+  border-radius: 15px;
+}
+.login-card input,
+.login-card select {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px;
+  margin: 12px 0;
+  border-radius: 7px;
+}
+.login-card button {
+  background: #d4af37;
+  color: #080808;
+  padding: 13px 30px;
+  border: 0;
+  border-radius: 7px;
+  font-weight: bold;
+}
+</style>
