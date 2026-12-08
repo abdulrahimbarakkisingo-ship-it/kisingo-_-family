@@ -543,4 +543,148 @@ showMemories();
   input.value = "";
   windowBox.scrollTop = windowBox.scrollHeight;
 }
+</script><section class="family-calendar">
+  <h1>📅 FAMILY CALENDAR</h1>
+  <p>Every important family moment, together.</p>
+
+  <div class="calendar-form">
+    <h2>Suggest an event</h2>
+
+    <input type="text" id="eventName"
+      placeholder="Event name">
+
+    <select id="eventType">
+      <option value="Birthday">Birthday 🎂</option>
+      <option value="Anniversary">Anniversary ❤️</option>
+      <option value="School event">School event 🎓</option>
+      <option value="Family meeting">Family meeting 👨‍👩‍👧‍👦</option>
+      <option value="Celebration">Celebration 🎉</option>
+    </select>
+
+    <input type="date" id="eventDate">
+
+    <button onclick="suggestFamilyEvent()">
+      SUBMIT FOR PARENT APPROVAL
+    </button>
+
+    <p id="eventStatus"></p>
+  </div>
+
+  <h2>UPCOMING FAMILY EVENTS</h2>
+  <div id="eventList"></div>
+
+  <p class="calendar-note">
+    Demo only: suggestions are stored in this browser.
+    Parent approval and family sharing are not connected.
+  </p>
+</section>
+
+<style>
+.family-calendar {
+  background: #080808;
+  color: #d4af37;
+  text-align: center;
+  padding: 35px 15px;
+}
+.calendar-form {
+  max-width: 450px;
+  margin: 20px auto;
+  padding: 20px;
+  border: 1px solid #d4af37;
+  border-radius: 12px;
+}
+.calendar-form input,
+.calendar-form select {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+}
+.calendar-form button {
+  width: 100%;
+  padding: 13px;
+  background: #d4af37;
+  color: #080808;
+  border: 0;
+  border-radius: 7px;
+  font-weight: bold;
+}
+.event-card {
+  max-width: 450px;
+  margin: 12px auto;
+  padding: 15px;
+  background: #191919;
+  border: 1px solid #d4af37;
+  border-radius: 10px;
+}
+.event-card p {
+  color: white;
+}
+.calendar-note {
+  color: #aaa;
+  font-size: 12px;
+}
+</style>
+
+<script>
+function suggestFamilyEvent() {
+  const name = document.getElementById("eventName").value.trim();
+  const type = document.getElementById("eventType").value;
+  const date = document.getElementById("eventDate").value;
+  const status = document.getElementById("eventStatus");
+
+  if (!name || !date) {
+    status.textContent = "Please enter an event name and date.";
+    return;
+  }
+
+  const events = JSON.parse(
+    localStorage.getItem("kisingoEvents") || "[]"
+  );
+
+  events.push({
+    name: name,
+    type: type,
+    date: date,
+    approval: "Pending parent approval"
+  });
+
+  localStorage.setItem("kisingoEvents", JSON.stringify(events));
+
+  document.getElementById("eventName").value = "";
+  document.getElementById("eventDate").value = "";
+
+  status.textContent = "Event suggestion saved!";
+  showFamilyEvents();
+}
+
+function showFamilyEvents() {
+  const list = document.getElementById("eventList");
+  const events = JSON.parse(
+    localStorage.getItem("kisingoEvents") || "[]"
+  );
+
+  list.replaceChildren();
+
+  events.sort((a, b) => a.date.localeCompare(b.date));
+
+  events.forEach(event => {
+    const card = document.createElement("div");
+    card.className = "event-card";
+
+    const heading = document.createElement("h3");
+    heading.textContent = event.name;
+
+    const details = document.createElement("p");
+    details.textContent = event.type + " • " + event.date;
+
+    const approval = document.createElement("p");
+    approval.textContent = "⏳ " + event.approval;
+
+    card.append(heading, details, approval);
+    list.appendChild(card);
+  });
+}
+
+showFamilyEvents();
 </script>
