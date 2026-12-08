@@ -387,7 +387,151 @@ function sendFamilyMessage() {
   content.textContent = message;
 
   bubble.appendChild(sender);
-  bubble.appendChild(content);
+  bubble.appendChild(content);<section class="memories">
+  <h1>📸 FAMILY MEMORIES</h1>
+  <p>Our beautiful moments together ❤️</p>
+
+  <div class="memory-form">
+    <input type="file" id="memoryPhoto" accept="image/*">
+    <input type="text" id="memoryCaption"
+      placeholder="Write a memory caption...">
+
+    <button onclick="submitMemory()">SUBMIT MEMORY</button>
+    <p id="memoryStatus"></p>
+  </div>
+
+  <h2>MEMORY GALLERY</h2>
+  <div id="memoryGallery" class="memory-gallery"></div>
+
+  <p class="memory-note">
+    Demo only: submissions stay in this browser and are not shared
+    with Mum or Dad.
+  </p>
+</section>
+
+<style>
+.memories {
+  background: #080808;
+  color: #d4af37;
+  text-align: center;
+  padding: 30px 15px;
+}
+.memory-form {
+  max-width: 450px;
+  margin: 20px auto;
+  padding: 20px;
+  border: 1px solid #d4af37;
+  border-radius: 12px;
+}
+.memory-form input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px;
+  margin: 12px 0;
+}
+.memory-form button {
+  background: #d4af37;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 7px;
+  font-weight: bold;
+}
+.memory-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(150px,1fr));
+  gap: 12px;
+  max-width: 800px;
+  margin: 20px auto;
+}
+.memory-item {
+  background: #191919;
+  border: 1px solid #d4af37;
+  border-radius: 10px;
+  padding: 10px;
+  overflow-wrap: anywhere;
+}
+.memory-item img {
+  width: 100%;
+  border-radius: 7px;
+}
+.memory-note {
+  color: #aaa;
+  font-size: 12px;
+}
+</style>
+
+<script>
+function submitMemory() {
+  const photo = document.getElementById("memoryPhoto").files[0];
+  const caption = document.getElementById("memoryCaption").value.trim();
+  const status = document.getElementById("memoryStatus");
+
+  if (!photo || !caption) {
+    status.textContent = "Choose a photo and write a caption.";
+    return;
+  }
+
+  if (photo.size > 2 * 1024 * 1024) {
+    status.textContent = "Please choose a photo smaller than 2 MB.";
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function() {
+    const memory = {
+      image: reader.result,
+      caption: caption
+    };
+
+    const memories = JSON.parse(
+      localStorage.getItem("kisingoMemories") || "[]"
+    );
+
+    memories.push(memory);
+
+    try {
+      localStorage.setItem("kisingoMemories", JSON.stringify(memories));
+      showMemories();
+      status.textContent = "Memory saved in this browser (demo).";
+      document.getElementById("memoryPhoto").value = "";
+      document.getElementById("memoryCaption").value = "";
+    } catch (error) {
+      status.textContent = "Storage is full. Try a smaller photo.";
+    }
+  };
+
+  reader.readAsDataURL(photo);
+}
+
+function showMemories() {
+  const gallery = document.getElementById("memoryGallery");
+  const memories = JSON.parse(
+    localStorage.getItem("kisingoMemories") || "[]"
+  );
+
+  gallery.replaceChildren();
+
+  memories.forEach(memory => {
+    const card = document.createElement("div");
+    card.className = "memory-item";
+
+    const image = document.createElement("img");
+    image.src = memory.image;
+    image.alt = "Family memory";
+
+    const caption = document.createElement("p");
+    caption.textContent = memory.caption;
+
+    card.appendChild(image);
+    card.appendChild(caption);
+    gallery.appendChild(card);
+  });
+}
+
+showMemories();
+</script>
   windowBox.appendChild(bubble);
 
   const saved = JSON.parse(
