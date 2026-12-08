@@ -688,3 +688,141 @@ function showFamilyEvents() {
 
 showFamilyEvents();
 </script>
+<section class="family-announcements">
+  <h1>📢 FAMILY ANNOUNCEMENTS</h1>
+  <p>Important news for our family.</p>
+
+  <div class="announcement-form">
+    <h2>Suggest an announcement</h2>
+
+    <input id="announcementTitle"
+      type="text" placeholder="Announcement title">
+
+    <textarea id="announcementMessage"
+      placeholder="Write your announcement..."></textarea>
+
+    <button onclick="submitAnnouncement()">
+      SUBMIT FOR PARENT APPROVAL
+    </button>
+
+    <p id="announcementStatus"></p>
+  </div>
+
+  <h2>ANNOUNCEMENT BOARD</h2>
+  <div id="announcementList"></div>
+
+  <p class="announcement-note">
+    Demo only: suggestions stay in this browser.
+    Parent approval and family sharing are not connected.
+  </p>
+</section>
+
+<style>
+.family-announcements {
+  background: #080808;
+  color: #d4af37;
+  text-align: center;
+  padding: 35px 15px;
+}
+.announcement-form {
+  max-width: 450px;
+  margin: 20px auto;
+  padding: 20px;
+  border: 1px solid #d4af37;
+  border-radius: 12px;
+}
+.announcement-form input,
+.announcement-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  margin: 10px 0;
+}
+.announcement-form textarea {
+  min-height: 110px;
+}
+.announcement-form button {
+  width: 100%;
+  padding: 13px;
+  background: #d4af37;
+  color: black;
+  border: 0;
+  border-radius: 7px;
+  font-weight: bold;
+}
+.announcement-card {
+  max-width: 450px;
+  margin: 12px auto;
+  padding: 15px;
+  background: #191919;
+  border: 1px solid #d4af37;
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+.announcement-card p {
+  color: white;
+}
+.announcement-note {
+  color: #aaa;
+  font-size: 12px;
+}
+</style>
+
+<script>
+function submitAnnouncement() {
+  const title = document.getElementById("announcementTitle").value.trim();
+  const message = document.getElementById("announcementMessage").value.trim();
+  const status = document.getElementById("announcementStatus");
+
+  if (!title || !message) {
+    status.textContent = "Please complete both fields.";
+    return;
+  }
+
+  const items = JSON.parse(
+    localStorage.getItem("kisingoAnnouncements") || "[]"
+  );
+
+  items.push({
+    title: title,
+    message: message,
+    approval: "Pending parent approval"
+  });
+
+  localStorage.setItem("kisingoAnnouncements", JSON.stringify(items));
+
+  document.getElementById("announcementTitle").value = "";
+  document.getElementById("announcementMessage").value = "";
+
+  status.textContent = "Suggestion saved!";
+  showAnnouncements();
+}
+
+function showAnnouncements() {
+  const list = document.getElementById("announcementList");
+  const items = JSON.parse(
+    localStorage.getItem("kisingoAnnouncements") || "[]"
+  );
+
+  list.replaceChildren();
+
+  items.forEach(item => {
+    const card = document.createElement("div");
+    card.className = "announcement-card";
+
+    const heading = document.createElement("h3");
+    heading.textContent = item.title;
+
+    const message = document.createElement("p");
+    message.textContent = item.message;
+
+    const approval = document.createElement("p");
+    approval.textContent = "⏳ " + item.approval;
+
+    card.append(heading, message, approval);
+    list.appendChild(card);
+  });
+}
+
+showAnnouncements();
+</script>
