@@ -1759,5 +1759,50 @@ function kfDeleteMember() {
   kfRenderMembers();
   alert("Profile deleted.");
 }<button onclick="kfEditMember()">✏️ Edit Profile</button>
-<button onclick="kfDeleteMember()">🗑️ Delete Profile</button>
+<button onclick="kfDeleteMember()">🗑️ Delete Profile</but
+<input
+  id="kfFamilySearch"
+  type="search"
+  placeholder="🔎 Search family members..."
+  oninput="kfSearchMembers()"
+>
 
+function kfSearchMembers() {
+  const query = document.getElementById("kfFamilySearch")
+    .value.toLowerCase().trim();
+
+  const members = kfGetMembers();
+  const list = document.getElementById("kfMemberList");
+  list.innerHTML = "";
+
+  const filtered = members.filter(member =>
+    member.name.toLowerCase().includes(query) ||
+    member.role.toLowerCase().includes(query)
+  );
+
+  filtered.forEach(member => {
+    const card = document.createElement("div");
+    card.className = "kf-member";
+
+    const photo = document.createElement("img");
+    photo.alt = "Family member picture";
+    if (member.photo) photo.src = member.photo;
+
+    const name = document.createElement("h3");
+    name.textContent = member.name;
+
+    const role = document.createElement("p");
+    role.textContent = member.role;
+
+    const bio = document.createElement("p");
+    bio.textContent = member.bio;
+
+    card.append(photo, name, role, bio);
+    list.appendChild(card);
+  });
+
+  if (!filtered.length) {
+    list.textContent = "No matching family members found.";
+  }
+}
+  
