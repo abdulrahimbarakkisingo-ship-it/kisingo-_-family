@@ -1,1792 +1,555 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090909">
-<meta name="description" content="KISINGO FAMILY — One family. One connection. Forever.">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080808">
 <title>KISINGO FAMILY</title>
 <style>
-:root{--bg:#090909;--panel:#151515;--panel2:#1e1e1e;--gold:#d8b45a;--gold2:#f2d98e;--muted:#aaa;--line:#3a301d;--white:#f8f5ed;--green:#b6d6a4}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#3b2c10 0%,#111 38%,var(--bg) 72%);color:var(--white);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
-button,input,textarea,select{font:inherit}button{cursor:pointer}.app{max-width:1050px;margin:auto;min-height:100vh;padding:16px 15px 100px}
-header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0 17px;border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:11px}.crest{width:45px;height:45px;border:1px solid var(--gold);border-radius:14px;display:grid;place-items:center;color:var(--gold2);font-size:24px;background:linear-gradient(145deg,#29210f,#0c0c0c)}
-h1{font-size:16px;letter-spacing:1.7px;margin:0;color:var(--gold2)}.tag{font-size:9px;letter-spacing:1.4px;color:var(--muted);margin-top:3px}
-.pill{border:1px solid #5a4925;color:var(--gold2);border-radius:30px;padding:7px 10px;font-size:10px;white-space:nowrap}
-.hero{padding:27px 0 15px}.eyebrow{color:var(--gold);letter-spacing:2px;font-size:10px;font-weight:800}.hero h2{font-size:clamp(28px,7vw,43px);line-height:1.08;margin:9px 0}.hero p{color:var(--muted);line-height:1.55;margin:0;max-width:680px}
-.notice{border:1px solid #665124;background:#211b0d;border-radius:13px;padding:12px 14px;color:#e8d7a9;font-size:12px;line-height:1.5;margin:14px 0}
-.section{margin-top:17px;scroll-margin-top:12px}.section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}.section-title h3{font-size:15px;letter-spacing:.4px;color:var(--gold2);margin:0}.sub{font-size:11px;color:var(--muted);line-height:1.5}
-.card{background:linear-gradient(145deg,#1a1a1a,#101010);border:1px solid #30291c;border-radius:17px;padding:15px;box-shadow:0 10px 28px #0004}
-.grid{display:grid;grid-template-columns:1.25fr .75fr;gap:13px}.stack{display:grid;gap:13px}
-.btn{border:0;border-radius:11px;background:linear-gradient(135deg,#f0d78c,#b98c32);color:#17120a;font-weight:800;padding:10px 14px}.btn.secondary{background:#242018;color:var(--gold2);border:1px solid #65512a}.btn.ghost{background:transparent;color:#ddd;border:1px solid #51452b}
-.field{display:grid;gap:5px;color:var(--gold2);font-size:11px}.field input,.field textarea,.field select{width:100%;background:#090909;border:1px solid #38332a;border-radius:10px;padding:11px;color:white;outline:none}.field textarea{min-height:75px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--gold)}
-.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.full{grid-column:1/-1}
-.messages{height:240px;overflow:auto;display:flex;flex-direction:column;gap:9px;padding:4px 2px 12px}.msg{max-width:88%;background:#242424;border:1px solid #333;border-radius:13px 13px 13px 4px;padding:9px 11px;font-size:13px;line-height:1.4}.msg.mine{align-self:flex-end;background:#3a2e13;border-color:#715a27;border-radius:13px 13px 4px 13px}.sender{font-size:10px;color:var(--gold2);margin-bottom:3px}.time{font-size:9px;color:#aaa;text-align:right;margin-top:4px}
-.composer{display:flex;gap:8px;border-top:1px solid #30291a;padding-top:11px}.composer input{min-width:0;flex:1;background:#090909;border:1px solid #38332a;border-radius:11px;padding:11px;color:white;outline:none}
-.members{display:grid;gap:11px}.member{display:flex;align-items:center;gap:10px}.avatar{width:35px;height:35px;border-radius:50%;display:grid;place-items:center;background:#302712;border:1px solid #705a2b;color:var(--gold2);font-weight:700}.member small{display:block;color:var(--muted);margin-top:2px;font-size:10px}
-.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.tile{padding:13px 7px;text-align:center;border:1px solid #30291a;border-radius:13px;background:#131313}.tile b{display:block;color:var(--gold2);font-size:21px}.tile span{font-size:10px;color:var(--muted)}
-.item{border:1px solid #332b1d;border-radius:11px;padding:10px;margin-top:8px;background:#111}.item strong{color:var(--gold2);font-size:12px}.item p{margin:5px 0 0;color:#ccc;font-size:12px;line-height:1.45}.empty{color:#888;font-size:12px;padding:8px 0}
-.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.tagline{font-size:10px;color:#b9a36c}
-footer{text-align:center;color:#777;font-size:10px;letter-spacing:1px;margin-top:28px;line-height:1.8}
-nav{position:fixed;bottom:0;left:0;right:0;background:#0c0c0cf2;border-top:1px solid #352b17;display:flex;justify-content:center;gap:clamp(8px,4vw,38px);padding:9px 7px calc(9px + env(safe-area-inset-bottom));backdrop-filter:blur(12px);z-index:5}
-nav a{color:#b9b1a0;text-decoration:none;text-align:center;font-size:9px;min-width:43px}nav a strong{display:block;font-size:18px;color:var(--gold);font-weight:500;margin-bottom:2px}
-.small-note{font-size:10px;color:#999;line-height:1.5}.hidden{display:none!important}
-@media(max-width:720px){.grid{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.tiles{grid-template-columns:repeat(2,1fr)}.pill{font-size:9px}}
+:root {
+  --gold:#d4af37;
+  --bg:#080808;
+  --panel:#171717;
+  --muted:#aaa;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;background:var(--bg);color:#fff;
+  font-family:Arial,sans-serif;
+}
+header {
+  text-align:center;padding:25px 12px;
+  background:#000;border-bottom:2px solid var(--gold);
+}
+header h1 {color:var(--gold);letter-spacing:2px}
+header p {color:#ddd}
+nav {
+  display:flex;gap:8px;overflow-x:auto;padding:12px;
+  background:#141414;position:sticky;top:0;z-index:5;
+}
+nav a {
+  color:var(--gold);text-decoration:none;white-space:nowrap;
+  border:1px solid #70591f;border-radius:8px;padding:10px;
+  font-size:13px;
+}
+main {max-width:850px;margin:auto;padding:14px}
+section {
+  background:var(--panel);border:1px solid #70591f;
+  border-radius:14px;padding:18px;margin:18px 0;
+  scroll-margin-top:75px;
+}
+h2,h3 {color:var(--gold)}
+input,textarea,select {
+  display:block;width:100%;padding:12px;margin:9px 0;
+  border-radius:8px;border:1px solid #80652a;
+  background:#222;color:white;font-size:15px;
+}
+textarea {min-height:85px}
+button {
+  background:var(--gold);color:#111;border:0;
+  padding:12px 15px;border-radius:8px;
+  font-weight:bold;cursor:pointer;margin:5px 0;
+}
+button.full {width:100%}
+button.secondary {background:#333;color:var(--gold);border:1px solid var(--gold)}
+.card {
+  background:#222;border:1px solid #57451d;
+  border-radius:10px;padding:13px;margin:10px 0;
+  overflow-wrap:anywhere;
+}
+.card img {
+  width:85px;height:85px;object-fit:cover;
+  border-radius:50%;border:2px solid var(--gold);
+}
+.gold {color:var(--gold)}
+.small {font-size:12px;color:var(--muted)}
+.status {color:var(--gold);font-size:13px}
+footer {
+  text-align:center;padding:25px;color:var(--gold);
+  border-top:1px solid #70591f;
+}
+.preview {
+  max-width:130px;max-height:130px;
+  object-fit:cover;border:2px solid var(--gold);
+  border-radius:50%;display:block;margin:10px 0;
+}
 </style>
 </head>
 <body>
-<div class="app" id="home">
-<header><div class="brand"><div class="crest">♛</div><div><h1>KISINGO FAMILY</h1><div class="tag">ONE FAMILY. ONE CONNECTION. FOREVER.</div></div></div><div class="pill">PRIVATE FAMILY SPACE</div></header>
-<section class="hero"><div class="eyebrow">WELCOME HOME</div><h2>Our family. <span style="color:var(--gold2)">Our memories.</span></h2><p>A special place for the Kisingo family to stay close, share updates and keep precious memories together.</p></section>
-<div class="notice"><b>PREVIEW BUILD · LOCAL DEMO ONLY</b><br>This version lets you explore the design and try sample features on this device. It is not yet a live family network: other family members cannot see these entries. Do not enter real passwords, private contacts or sensitive documents here. Secure sign-in, approvals across devices, real-time chat, notifications and calls need a properly configured online backend.</div>
-<div class="tiles">
-<div class="tile"><b>✉</b><span>Family & private chats</span></div><div class="tile"><b>♡</b><span>Memories gallery</span></div><div class="tile"><b>☆</b><span>Announcements</span></div><div class="tile"><b>▦</b><span>Family calendar</span></div>
-</div>
-<section class="section" id="admin">
-<div class="card">
-<div class="section-title"><h3>♛ PARENT ADMINISTRATION</h3><span class="tagline">2 parent admins · equal powers</span></div>
-<p class="sub">Mum and Dad will each have their own administrator account. The finished version must enforce exactly two parent administrator places securely on the server.</p>
-<div class="notice" style="margin-bottom:0">Account creation is not enabled in this preview. The live setup will use private parent invitation codes and secure authentication. Please do not type passwords or invitation codes into this demo.</div>
-</div></section>
-<div class="grid section">
-<section class="card" id="chat">
-<div class="section-title"><h3>Family Lounge</h3><span class="tagline">Demo chat</span></div>
-<div class="messages" id="messages" aria-live="polite"><div class="msg"><div class="sender">KISINGO FAMILY</div>Welcome to our family space. A new chapter begins here. ❤️<div class="time">WELCOME</div></div><div class="msg"><div class="sender">FAMILY NOTICE</div>Launch target: 1 January 2027. One family, one connection.<div class="time">ANNOUNCEMENT</div></div></div>
-<form class="composer" id="sendForm"><input id="messageInput" maxlength="500" placeholder="Write a sample message…" autocomplete="off" aria-label="Write a sample message"><button class="btn" type="submit">Send</button></form>
-<p class="small-note">Messages are stored only in this browser on this device. They are not sent to Mum, Dad or anyone else.</p>
-</section>
-<aside class="card" id="family"><div class="section-title"><h3>Our Family</h3><span class="tagline">5–10 members planned</span></div><div class="members">
-<div class="member"><div class="avatar">M</div><div>Mum<small>Parent administrator · planned</small></div></div>
-<div class="member"><div class="avatar">D</div><div>Dad<small>Parent administrator · planned</small></div></div>
-<div class="member"><div class="avatar">F</div><div>Family members<small>Join by invitation and parent approval</small></div></div>
-</div></aside></div>
-<section class="section" id="memories"><div class="card"><div class="section-title"><h3>♡ Family Memories</h3><span class="tagline">Everyone may suggest</span></div><p class="sub">Family members can submit photos or videos. Mum or Dad approves each item before it appears in the official gallery.</p>
-<form id="memoryForm" class="formgrid"><label class="field">Memory title<input id="memoryTitle" maxlength="70" required placeholder="e.g. Family celebration"></label><label class="field">Who is suggesting it?<input id="memoryBy" maxlength="40" required placeholder="Your name"></label><label class="field full">Short description<textarea id="memoryDescription" maxlength="250" placeholder="Add a little context (optional)"></textarea></label><label class="field full">Choose a photo (preview only)<input id="memoryFile" type="file" accept="image/*"></label><div class="full"><button class="btn" type="submit">Submit for parent approval</button></div></form><div id="memoryList"><div class="empty">No sample memories submitted yet.</div></div><p class="small-note">This demo does not upload files to a server. Selected photos are not published or shared.</p></div></section>
-<section class="section" id="announcements"><div class="card"><div class="section-title"><h3>☆ Family Announcements</h3><span class="tagline">Parent approval required</span></div><p class="sub">Anyone in the family can suggest an announcement. Mum or Dad approves it before the whole family sees it.</p>
-<form id="announcementForm" class="formgrid"><label class="field">Announcement title<input id="announcementTitle" maxlength="70" required placeholder="e.g. Family meeting"></label><label class="field">Suggested by<input id="announcementBy" maxlength="40" required placeholder="Your name"></label><label class="field full">Details<textarea id="announcementDetails" maxlength="400" required placeholder="What should the family know?"></textarea></label><div class="full"><button class="btn" type="submit">Send suggestion for approval</button></div></form><div id="announcementList"><div class="empty">No announcement suggestions yet.</div></div></div></section>
-<section class="section" id="calendar"><div class="card"><div class="section-title"><h3>▦ Family Calendar</h3><span class="tagline">Parent approval required</span></div><p class="sub">Suggest birthdays, anniversaries, school events, celebrations and family meetings. Mum or Dad approves events before they join the family calendar.</p>
-<form id="eventForm" class="formgrid"><label class="field">Event name<input id="eventTitle" maxlength="70" required placeholder="e.g. Family birthday"></label><label class="field">Suggested by<input id="eventBy" maxlength="40" required placeholder="Your name"></label><label class="field">Date<input id="eventDate" type="date" required></label><label class="field">Event type<select id="eventType"><option>Birthday</option><option>Anniversary</option><option>School event</option><option>Family meeting</option><option>Celebration</option><option>Other</option></select></label><label class="field full">Notes<textarea id="eventNotes" maxlength="250" placeholder="Optional details"></textarea></label><div class="full"><button class="btn" type="submit">Suggest calendar event</button></div></form><div id="eventList"><div class="empty">No event suggestions yet.</div></div></div></section>
-<section class="section" id="library"><div class="card"><div class="section-title"><h3>▤ Private Family Library</h3><span class="tagline">Mum & Dad manage</span></div><p class="sub">The finished version will let only Mum and Dad create, edit and save official family rules, important contacts, documents, values and notes. Approved family members can view them.</p><div class="notice">Parent-only editing will be enforced by secure sign-in in the live version. This preview has no verified parent accounts, so it does not allow saving private family information.</div></div></section>
-<section class="section" id="calls"><div class="card"><div class="section-title"><h3>☎ Family Calls & Notifications</h3><span class="tagline">Planned features</span></div><div class="grid"><div><b style="color:var(--gold2);font-size:12px">Voice, video & group calls</b><p class="sub">Planned for the live version. Calls need an internet or mobile-data connection.</p></div><div><b style="color:var(--gold2);font-size:12px">Family alerts</b><p class="sub">New message and important announcement notifications, with mute controls for conversations.</p></div></div></div></section>
-<footer>MADE WITH LOVE FOR THE KISINGO FAMILY · EST. 2026<br>Target launch: 1 JANUARY 2027</footer>
-</div>
-<nav aria-label="Main navigation"><a href="#home"><strong>⌂</strong>Home</a><a href="#chat"><strong>✉</strong>Chat</a><a href="#memories"><strong>♡</strong>Memories</a><a href="#announcements"><strong>☆</strong>Notices</a><a href="#calendar"><strong>▦</strong>Calendar</a><a href="#library"><strong>▤</strong>Library</a></nav>
-<script>
-const $=id=>document.getElementById(id);
-const KEY='kisingo-family-preview-v2';
-function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function read(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}}
-function write(data){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}}
-const state=read();
-function addChat(text,time){const el=document.createElement('div');el.className='msg mine';const s=document.createElement('div');s.className='sender';s.textContent='YOU · THIS DEVICE';const b=document.createElement('div');b.textContent=text;const t=document.createElement('div');t.className='time';t.textContent=time;el.append(s,b,t);$('messages').append(el);$('messages').scrollTop=$('messages').scrollHeight;}
-(state.chat||[]).forEach(m=>addChat(m.text,m.time));
-$('sendForm').addEventListener('submit',e=>{e.preventDefault();const v=$('messageInput').value.trim();if(!v)return;const time=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});state.chat=state.chat||[];state.chat.push({text:v,time});write(state);addChat(v,time);$('messageInput').value='';});
-function renderList(id,items,empty,kind){const root=$(id);root.innerHTML='';if(!items||!items.length){root.innerHTML='<div class="empty">'+empty+'</div>';return;}items.slice().reverse().forEach(x=>{const el=document.createElement('div');el.className='item';const title=document.createElement('strong');title.textContent=x.title;const p=document.createElement('p');p.textContent=(kind==='event'?x.date+' · '+x.type+' · ':'')+(x.by?'Suggested by '+x.by+' — ':'')+(x.details||x.description||'');const status=document.createElement('div');status.className='tagline';status.textContent='PENDING PARENT APPROVAL · LOCAL PREVIEW';el.append(title,p,status);root.append(el);});}
-$('memoryForm').addEventListener('submit',e=>{e.preventDefault();state.memories=state.memories||[];state.memories.push({title:$('memoryTitle').value.trim(),by:$('memoryBy').value.trim(),description:$('memoryDescription').value.trim()});write(state);renderList('memoryList',state.memories,'No sample memories submitted yet.','memory');e.target.reset();});
-$('announcementForm').addEventListener('submit',e=>{e.preventDefault();state.announcements=state.announcements||[];state.announcements.push({title:$('announcementTitle').value.trim(),by:$('announcementBy').value.trim(),details:$('announcementDetails').value.trim()});write(state);renderList('announcementList',state.announcements,'No announcement suggestions yet.','announcement');e.target.reset();});
-$('eventForm').addEventListener('submit',e=>{e.preventDefault();state.events=state.events||[];state.events.push({title:$('eventTitle').value.trim(),by:$('eventBy').value.trim(),date:$('eventDate').value,type:$('eventType').value,details:$('eventNotes').value.trim()});write(state);renderList('eventList',state.events,'No event suggestions yet.','event');e.target.reset();});
-renderList('memoryList',state.memories,'No sample memories submitted yet.','memory');renderList('announcementList',state.announcements,'No announcement suggestions yet.','announcement');renderList('eventList',state.events,'No event suggestions yet.','event');
-if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
-</script></body></html><section class="login-section">
-  <div class="login-card">
-    <h2>WELCOME HOME</h2>
-    <p>KISINGO FAMILY</p>
 
-    <input type="text" placeholder="Email or username">
-    <input type="password" placeholder="Password">
-
-    <select>
-      <option>Choose account type</option>
-      <option>Parent Administrator</option>
-      <option>Family Member</option>
-    </select>
-
-    <button type="button" onclick="alert('Login is a design preview. Real secure login is not connected yet.')">
-      LOGIN
-    </button>
-
-    <p>ONE FAMILY. ONE CONNECTION. FOREVER.</p>
-  </div>
-</section>
-
-<style>
-.login-section {
-  padding: 35px 15px;
-  background: #080808;
-  color: #d4af37;
-  text-align: center;
-}
-.login-card {
-  max-width: 380px;
-  margin: auto;
-  padding: 25px;
-  border: 1px solid #d4af37;
-  border-radius: 15px;
-}
-.login-card input,
-.login-card select {
-  display: block;
-  width: 100%;
-  box-sizing: border-box;
-  padding: 13px;
-  margin: 12px 0;
-  border-radius: 7px;
-}
-.login-card button {
-  background: #d4af37;
-  color: #080808;
-  padding: 13px 30px;
-  border: 0;
-  border-radius: 7px;
-  font-weight: bold;
-}
-</style><section class="register-section">
-  <div class="register-card">
-    <h2>JOIN THE FAMILY</h2>
-    <p>Create your KISINGO FAMILY profile</p>
-
-    <input type="text" placeholder="Full name">
-    <input type="email" placeholder="Email address">
-
-    <select id="familyRole">
-      <option value="">Choose your role</option>
-      <option value="Parent">Parent Administrator</option>
-      <option value="Member">Family Member</option>
-    </select>
-
-    <input type="text" placeholder="Parent invitation code (parents only)">
-
-    <button onclick="alert('Registration preview only. Secure registration is not connected yet.')">
-      SUBMIT REGISTRATION
-    </button>
-
-    <p>Family members will need parent approval.</p>
-  </div>
-</section>
-
-<style>
-.register-section {
-  background: #080808;
-  color: #d4af37;
-  text-align: center;
-  padding: 35px 15px;
-}
-.register-card {
-  max-width: 380px;
-  margin: auto;
-  padding: 25px;
-  border: 1px solid #d4af37;
-  border-radius: 15px;
-}
-.register-card input,
-.register-card select {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 13px;
-  margin: 10px 0;
-  border-radius: 7px;
-}
-.register-card button {
-  background: #d4af37;
-  color: #080808;
-  padding: 13px;
-  border: none;
-  border-radius: 7px;
-  font-weight: bold;
-  width: 100%;
-}
-</style><section class="dashboard">
-  <h1>👑 FAMILY DASHBOARD</h1>
+<header>
+  <h1>👑 KISINGO FAMILY</h1>
   <p>ONE FAMILY. ONE CONNECTION. FOREVER.</p>
+  <p class="small">OUR FAMILY • OUR MEMORIES • OUR FUTURE</p>
+</header>
 
-  <div class="dashboard-grid">
-    <div class="dash-card">
-      <h2>💬 Family Chat</h2>
-      <p>Our family conversations</p>
-      <button onclick="demo('Family Chat')">OPEN CHAT</button>
-    </div>
+<nav>
+  <a href="#home">Home</a>
+  <a href="#account">Account</a>
+  <a href="#profile">My Profile</a>
+  <a href="#directory">Members</a>
+  <a href="#chat">Chat</a>
+  <a href="#memories">Memories</a>
+  <a href="#calendar">Calendar</a>
+  <a href="#announcements">News</a>
+  <a href="#library">Library</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#notifications">Alerts</a>
+  <a href="#admin">Parents</a>
+</nav>
 
-    <div class="dash-card">
-      <h2>📸 Family Memories</h2>
-      <p>Photos and special moments</p>
-      <button onclick="demo('Family Memories')">OPEN MEMORIES</button>
-    </div>
+<main>
 
-    <div class="dash-card">
-      <h2>📅 Family Calendar</h2>
-      <p>Birthdays and family events</p>
-      <button onclick="demo('Family Calendar')">OPEN CALENDAR</button>
-    </div>
-
-    <div class="dash-card">
-      <h2>📢 Announcements</h2>
-      <p>Important family news</p>
-      <button onclick="demo('Announcements')">OPEN NEWS</button>
-    </div>
-
-    <div class="dash-card">
-      <h2>📚 Family Library</h2>
-      <p>Family values and information</p>
-      <button onclick="demo('Family Library')">OPEN LIBRARY</button>
-    </div>
-
-    <div class="dash-card">
-      <h2>📞 Family Calls</h2>
-      <p>Voice and video calls</p>
-      <button onclick="demo('Family Calls')">OPEN CALLS</button>
-    </div>
+<section id="home">
+  <h2>🏠 FAMILY DASHBOARD</h2>
+  <p id="welcome">Welcome to KISINGO FAMILY.</p>
+  <div class="card">
+    <h3>❤️ One Family</h3>
+    <p>Staying connected, sharing memories and supporting one another.</p>
   </div>
+  <h3>Latest family updates</h3>
+  <div id="homeUpdates">No updates yet.</div>
 </section>
 
-<style>
-.dashboard {
-  background: #080808;
-  color: #d4af37;
-  text-align: center;
-  padding: 35px 15px;
-}
-.dashboard-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-  gap: 15px;
-  max-width: 900px;
-  margin: 25px auto;
-}
-.dash-card {
-  border: 1px solid #d4af37;
-  border-radius: 14px;
-  padding: 20px;
-  background: #151515;
-}
-.dash-card h2 {
-  font-size: 20px;
-}
-.dash-card p {
-  color: #ddd;
-}
-.dash-card button {
-  background: #d4af37;
-  color: #080808;
-  border: none;
-  padding: 12px 18px;
-  border-radius: 7px;
-  font-weight: bold;
-}
-</style>
-
-<script>
-function demo(section) {
-  alert(section + " is coming soon! This is currently a demo.");
-}
-</script><section class="family-chat">
-  <h1>💬 FAMILY LOUNGE</h1>
-  <p>ONE FAMILY. ONE CONNECTION. FOREVER.</p>
-
-  <div class="chat-window" id="chatWindow">
-    <div class="chat-message">
-      <strong>MUM</strong>
-      <p>Welcome to our family lounge ❤️</p>
-    </div>
-
-    <div class="chat-message">
-      <strong>DAD</strong>
-      <p>One family, always together! 👑</p>
-    </div>
-  </div>
-
-  <div class="chat-controls">
-    <input id="chatInput" type="text"
-      placeholder="Write a family message..."
-      maxlength="300">
-
-    <button onclick="sendFamilyMessage()">SEND</button>
-  </div>
-
-  <p class="chat-note">
-    Demo chat: messages are saved only on this device and browser.
-  </p>
+<section id="account">
+  <h2>🔐 MEMBER REGISTRATION</h2>
+  <input id="regName" placeholder="Full name">
+  <select id="regRole">
+    <option value="">Choose family role</option>
+    <option>Mother</option><option>Father</option>
+    <option>Son</option><option>Daughter</option>
+    <option>Other family member</option>
+  </select>
+  <button class="full" onclick="registerMember()">SUBMIT REGISTRATION</button>
+  <p id="regStatus" class="status"></p>
+  <hr>
+  <h3>Login demo</h3>
+  <input id="loginName" placeholder="Registered full name">
+  <button class="full" onclick="loginMember()">LOGIN</button>
+  <button class="secondary" onclick="logout()">LOG OUT</button>
+  <p id="accountStatus" class="status"></p>
+  <p class="small">Demo only: this does not provide secure accounts or passwords.</p>
 </section>
 
-<style>
-.family-chat {
-  background: #080808;
-  color: #d4af37;
-  text-align: center;
-  padding: 30px 15px;
-}
-.chat-window {
-  max-width: 550px;
-  height: 300px;
-  overflow-y: auto;
-  margin: 20px auto;
-  padding: 15px;
-  background: #151515;
-  border: 1px solid #d4af37;
-  border-radius: 12px;
-  text-align: left;
-}
-.chat-message {
-  background: #292929;
-  color: white;
-  padding: 10px 14px;
-  margin: 12px 0;
-  border-left: 3px solid #d4af37;
-  border-radius: 8px;
-  overflow-wrap: anywhere;
-}
-.chat-message strong {
-  color: #d4af37;
-}
-.chat-message p {
-  margin-bottom: 0;
-}
-.chat-controls {
-  display: flex;
-  gap: 8px;
-  max-width: 580px;
-  margin: auto;
-}
-.chat-controls input {
-  flex: 1;
-  min-width: 0;
-  padding: 12px;
-  border-radius: 7px;
-}
-.chat-controls button {
-  background: #d4af37;
-  color: black;
-  border: 0;
-  padding: 12px;
-  border-radius: 7px;
-  font-weight: bold;
-}
-.chat-note {
-  color: #aaa;
-  font-size: 12px;
-}
-</style>
-
-<script>
-function sendFamilyMessage() {
-  const input = document.getElementById("chatInput");
-  const windowBox = document.getElementById("chatWindow");
-  const message = input.value.trim();
-
-  if (!message) return;
-
-  const bubble = document.createElement("div");
-  bubble.className = "chat-message";
-
-  const sender = document.createElement("strong");
-  sender.textContent = "YOU";
-
-  const content = document.createElement("p");
-  content.textContent = message;
-
-  bubble.appendChild(sender);
-  bubble.appendChild(content);<section class="memories">
-  <h1>📸 FAMILY MEMORIES</h1>
-  <p>Our beautiful moments together ❤️</p>
-
-  <div class="memory-form">
-    <input type="file" id="memoryPhoto" accept="image/*">
-    <input type="text" id="memoryCaption"
-      placeholder="Write a memory caption...">
-
-    <button onclick="submitMemory()">SUBMIT MEMORY</button>
-    <p id="memoryStatus"></p>
-  </div>
-
-  <h2>MEMORY GALLERY</h2>
-  <div id="memoryGallery" class="memory-gallery"></div>
-
-  <p class="memory-note">
-    Demo only: submissions stay in this browser and are not shared
-    with Mum or Dad.
-  </p>
+<section id="profile">
+  <h2>👤 MY PROFILE</h2>
+  <input id="profileName" placeholder="Display name">
+  <input id="profileBio" placeholder="A little about me">
+  <label>Profile picture (up to 7 MB)</label>
+  <input id="profilePhoto" type="file" accept="image/*">
+  <img id="profilePreview" class="preview" alt="Profile preview">
+  <button class="full" onclick="saveProfile()">SAVE PROFILE</button>
+  <p id="profileStatus" class="status"></p>
 </section>
 
-<style>
-.memories {
-  background: #080808;
-  color: #d4af37;
-  text-align: center;
-  padding: 30px 15px;
-}
-.memory-form {
-  max-width: 450px;
-  margin: 20px auto;
-  padding: 20px;
-  border: 1px solid #d4af37;
-  border-radius: 12px;
-}
-.memory-form input {
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  padding: 12px;
-  margin: 12px 0;
-}
-.memory-form button {
-  background: #d4af37;
-  padding: 12px 20px;
-  border: 0;
-  border-radius: 7px;
-  font-weight: bold;
-}
-.memory-gallery {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(150px,1fr));
-  gap: 12px;
-  max-width: 800px;
-  margin: 20px auto;
-}
-.memory-item {
-  background: #191919;
-  border: 1px solid #d4af37;
-  border-radius: 10px;
-  padding: 10px;
-  overflow-wrap: anywhere;
-}
-.memory-item img {
-  width: 100%;
-  border-radius: 7px;
-}
-.memory-note {
-  color: #aaa;
-  font-size: 12px;
-}
-</style>
+<section id="directory">
+  <h2>👨‍👩‍👧‍👦 FAMILY DIRECTORY</h2>
+  <input id="memberName" placeholder="Member name">
+  <select id="memberRole">
+    <option value="">Family role</option>
+    <option>Mother</option><option>Father</option>
+    <option>Son</option><option>Daughter</option>
+    <option>Other family member</option>
+  </select>
+  <textarea id="memberBio" placeholder="Short introduction"></textarea>
+  <input id="memberPhoto" type="file" accept="image/*">
+  <button class="full" onclick="addMember()">ADD MEMBER PROFILE</button>
+  <input id="memberSearch" placeholder="Search members..." oninput="renderMembers()">
+  <div id="memberList"></div>
+</section>
 
-<script>
-function submitMemory() {
-  const photo = document.getElementById("memoryPhoto").files[0];
-  const caption = document.getElementById("memoryCaption").value.trim();
-  const status = document.getElementById("memoryStatus");
+<section id="chat">
+  <h2>💬 FAMILY CHAT DEMO</h2>
+  <div id="chatMessages"></div>
+  <input id="chatName" placeholder="Your display name">
+  <textarea id="chatText" placeholder="Write a message"></textarea>
+  <button class="full" onclick="sendChat()">SEND MESSAGE</button>
+</section>
 
-  if (!photo || !caption) {
-    status.textContent = "Choose a photo and write a caption.";
-    return;
-  }
+<section id="memories">
+  <h2>📸 FAMILY MEMORIES</h2>
+  <input id="memoryTitle" placeholder="Memory title">
+  <textarea id="memoryCaption" placeholder="Memory description"></textarea>
+  <button class="full" onclick="addMemory()">SUBMIT MEMORY</button>
+  <div id="memoryList"></div>
+</section>
 
-  if (photo.size > 2 * 1024 * 1024) {
-    status.textContent = "Please choose a photo smaller than 2 MB.";
-    return;
-  }
-
-  const reader = new FileReader();
-
-  reader.onload = function() {
-    const memory = {
-      image: reader.result,
-      caption: caption
-    };
-
-    const memories = JSON.parse(
-      localStorage.getItem("kisingoMemories") || "[]"
-    );
-
-    memories.push(memory);
-
-    try {
-      localStorage.setItem("kisingoMemories", JSON.stringify(memories));
-      showMemories();
-      status.textContent = "Memory saved in this browser (demo).";
-      document.getElementById("memoryPhoto").value = "";
-      document.getElementById("memoryCaption").value = "";
-    } catch (error) {
-      status.textContent = "Storage is full. Try a smaller photo.";
-    }
-  };
-
-  reader.readAsDataURL(photo);
-}
-
-function showMemories() {
-  const gallery = document.getElementById("memoryGallery");
-  const memories = JSON.parse(
-    localStorage.getItem("kisingoMemories") || "[]"
-  );
-
-  gallery.replaceChildren();
-
-  memories.forEach(memory => {
-    const card = document.createElement("div");
-    card.className = "memory-item";
-
-    const image = document.createElement("img");
-    image.src = memory.image;
-    image.alt = "Family memory";
-
-    const caption = document.createElement("p");
-    caption.textContent = memory.caption;
-
-    card.appendChild(image);
-    card.appendChild(caption);
-    gallery.appendChild(card);
-  });
-}
-
-showMemories();
-</script>
-  windowBox.appendChild(bubble);
-
-  const saved = JSON.parse(
-    localStorage.getItem("kisingoDemoChat") || "[]"
-  );
-  saved.push(message);
-  localStorage.setItem("kisingoDemoChat", JSON.stringify(saved));
-
-  input.value = "";
-  windowBox.scrollTop = windowBox.scrollHeight;
-}
-</script><section class="family-calendar">
-  <h1>📅 FAMILY CALENDAR</h1>
-  <p>Every important family moment, together.</p>
-
-  <div class="calendar-form">
-    <h2>Suggest an event</h2>
-
-    <input type="text" id="eventName"
-      placeholder="Event name">
-
-    <select id="eventType">
-      <option value="Birthday">Birthday 🎂</option>
-      <option value="Anniversary">Anniversary ❤️</option>
-      <option value="School event">School event 🎓</option>
-      <option value="Family meeting">Family meeting 👨‍👩‍👧‍👦</option>
-      <option value="Celebration">Celebration 🎉</option>
-    </select>
-
-    <input type="date" id="eventDate">
-
-    <button onclick="suggestFamilyEvent()">
-      SUBMIT FOR PARENT APPROVAL
-    </button>
-
-    <p id="eventStatus"></p>
-  </div>
-
-  <h2>UPCOMING FAMILY EVENTS</h2>
+<section id="calendar">
+  <h2>📅 FAMILY CALENDAR</h2>
+  <input id="eventName" placeholder="Event name">
+  <select id="eventType">
+    <option>Birthday</option><option>Anniversary</option>
+    <option>School event</option><option>Family meeting</option>
+    <option>Celebration</option>
+  </select>
+  <input id="eventDate" type="date">
+  <button class="full" onclick="addEvent()">SUBMIT EVENT</button>
   <div id="eventList"></div>
-
-  <p class="calendar-note">
-    Demo only: suggestions are stored in this browser.
-    Parent approval and family sharing are not connected.
-  </p>
 </section>
 
-<style>
-.family-calendar {
-  background: #080808;
-  color: #d4af37;
-  text-align: center;
-  padding: 35px 15px;
-}
-.calendar-form {
-  max-width: 450px;
-  margin: 20px auto;
-  padding: 20px;
-  border: 1px solid #d4af37;
-  border-radius: 12px;
-}
-.calendar-form input,
-.calendar-form select {
-  box-sizing: border-box;
-  width: 100%;
-  padding: 12px;
-  margin: 10px 0;
-}
-.calendar-form button {
-  width: 100%;
-  padding: 13px;
-  background: #d4af37;
-  color: #080808;
-  border: 0;
-  border-radius: 7px;
-  font-weight: bold;
-}
-.event-card {
-  max-width: 450px;
-  margin: 12px auto;
-  padding: 15px;
-  background: #191919;
-  border: 1px solid #d4af37;
-  border-radius: 10px;
-}
-.event-card p {
-  color: white;
-}
-.calendar-note {
-  color: #aaa;
-  font-size: 12px;
-}
-</style>
+<section id="announcements">
+  <h2>📢 FAMILY ANNOUNCEMENTS</h2>
+  <input id="newsTitle" placeholder="Announcement title">
+  <textarea id="newsMessage" placeholder="Announcement message"></textarea>
+  <button class="full" onclick="addAnnouncement()">SUBMIT ANNOUNCEMENT</button>
+  <div id="newsList"></div>
+</section>
+
+<section id="library">
+  <h2>📚 FAMILY LIBRARY</h2>
+  <select id="libCategory">
+    <option>Family Rules</option><option>Family Values</option>
+    <option>Family Guidance</option><option>Family Notes</option>
+  </select>
+  <input id="libTitle" placeholder="Note title">
+  <textarea id="libContent" placeholder="Write a note"></textarea>
+  <button class="full" onclick="addLibrary()">SAVE NOTE</button>
+  <div id="libraryList"></div>
+</section>
+
+<section id="gallery">
+  <h2>🖼️ FAMILY PHOTO GALLERY</h2>
+  <input id="galleryCaption" placeholder="Photo caption">
+  <label>Choose a photo (up to 7 MB)</label>
+  <input id="galleryPhoto" type="file" accept="image/*">
+  <button class="full" onclick="addGalleryPhoto()">ADD PHOTO</button>
+  <div id="galleryList"></div>
+</section>
+
+<section id="notifications">
+  <h2>🔔 FAMILY NOTIFICATIONS</h2>
+  <div id="notificationList"></div>
+  <button class="full" onclick="renderNotifications()">REFRESH</button>
+</section>
+
+<section id="admin">
+  <h2>👑 PARENT CONTROL CENTRE</h2>
+  <p>MUM & DAD ADMINISTRATION DEMO</p>
+  <h3>Registration requests</h3>
+  <div id="adminUsers"></div>
+  <h3>Calendar requests</h3>
+  <div id="adminEvents"></div>
+  <h3>Announcements</h3>
+  <div id="adminNews"></div>
+  <h3>Memories</h3>
+  <div id="adminMemories"></div>
+  <h3>Library notes</h3>
+  <div id="adminLibrary"></div>
+  <p class="small">This demo panel is not password-protected. Approval buttons are not secure parent permissions.</p>
+</section>
+
+</main>
+
+<footer>
+  <h2>👑 KISINGO FAMILY</h2>
+  <p>ONE FAMILY. ONE CONNECTION. FOREVER.</p>
+  <p>Designed for the Kisingo Family.</p>
+  <p>© 2027 KISINGO FAMILY</p>
+</footer>
 
 <script>
-function suggestFamilyEvent() {
+function getData(key) {
+  try {
+    return JSON.parse(localStorage.getItem(key) || "[]");
+  } catch (error) {
+    return [];
+  }
+}
+
+function saveData(key, data) {
+  try {
+    localStorage.setItem(key, JSON.stringify(data));
+    return true;
+  } catch (error) {
+    alert("Browser storage is full. Try a smaller photo or remove old demo data.");
+    return false;
+  }
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;",
+    '"':"&quot;", "'":"&#39;"
+  })[c]);
+}
+
+function makeCard(title, body, extra="") {
+  return `<div class="card"><b class="gold">${escapeHTML(title)}</b>
+    <p>${escapeHTML(body)}</p>${extra}</div>`;
+}
+
+// Registration and login demonstration
+
+function registerMember() {
+  const name = document.getElementById("regName").value.trim();
+  const role = document.getElementById("regRole").value;
+  if (!name || !role) return alert("Enter your name and role.");
+
+  const users = getData("kfUsers");
+  if (users.some(u => u.name.toLowerCase() === name.toLowerCase())) {
+    return alert("That name is already registered in this demo.");
+  }
+
+  users.push({name, role, status:"Pending"});
+  if (saveData("kfUsers", users)) {
+    document.getElementById("regStatus").textContent =
+      "Registration request submitted for parent review.";
+    document.getElementById("regName").value = "";
+    renderAll();
+  }
+}
+
+function loginMember() {
+  const name = document.getElementById("loginName").value.trim();
+  const user = getData("kfUsers").find(
+    u => u.name.toLowerCase() === name.toLowerCase()
+  );
+  if (!user) return alert("Member not found.");
+  if (user.status !== "Approved") {
+    return alert("Your demo registration is still awaiting approval.");
+  }
+  localStorage.setItem("kfCurrentUser", user.name);
+  document.getElementById("welcome").textContent = "Welcome, " + user.name + "!";
+  document.getElementById("accountStatus").textContent = "Demo login successful.";
+}
+
+function logout() {
+  localStorage.removeItem("kfCurrentUser");
+  document.getElementById("welcome").textContent = "Welcome to KISINGO FAMILY.";
+  document.getElementById("accountStatus").textContent = "Logged out.";
+}
+
+// Chat demonstration
+
+function sendChat() {
+  const name = document.getElementById("chatName").value.trim();
+  const message = document.getElementById("chatText").value.trim();
+  if (!name || !message) return alert("Enter your name and message.");
+
+  const chats = getData("kfChats");
+  chats.push({name, message, date:new Date().toLocaleString()});
+  if (saveData("kfChats", chats)) {
+    document.getElementById("chatText").value = "";
+    renderChat();
+  }
+}
+
+function renderChat() {
+  const chats = getData("kfChats");
+  document.getElementById("chatMessages").innerHTML = chats.map(c =>
+    makeCard(c.name + " · " + c.date, c.message)
+  ).join("") || "<p>No messages yet.</p>";
+}
+
+// Memories
+
+function addMemory() {
+  const title = document.getElementById("memoryTitle").value.trim();
+  const caption = document.getElementById("memoryCaption").value.trim();
+  if (!title || !caption) return alert("Enter a title and description.");
+
+  const items = getData("kfMemories");
+  items.push({title, caption, approval:"Pending"});
+  if (saveData("kfMemories", items)) {
+    document.getElementById("memoryTitle").value = "";
+    document.getElementById("memoryCaption").value = "";
+    renderAll();
+  }
+}
+
+// Calendar
+
+function addEvent() {
   const name = document.getElementById("eventName").value.trim();
   const type = document.getElementById("eventType").value;
   const date = document.getElementById("eventDate").value;
-  const status = document.getElementById("eventStatus");
+  if (!name || !date) return alert("Enter an event name and date.");
 
-  if (!name || !date) {
-    status.textContent = "Please enter an event name and date.";
-    return;
+  const events = getData("kfEvents");
+  events.push({name, type, date, approval:"Pending"});
+  if (saveData("kfEvents", events)) {
+    document.getElementById("eventName").value = "";
+    document.getElementById("eventDate").value = "";
+    renderAll();
   }
-
-  const events = JSON.parse(
-    localStorage.getItem("kisingoEvents") || "[]"
-  );
-
-  events.push({
-    name: name,
-    type: type,
-    date: date,
-    approval: "Pending parent approval"
-  });
-
-  localStorage.setItem("kisingoEvents", JSON.stringify(events));
-
-  document.getElementById("eventName").value = "";
-  document.getElementById("eventDate").value = "";
-
-  status.textContent = "Event suggestion saved!";
-  showFamilyEvents();
 }
 
-function showFamilyEvents() {
-  const list = document.getElementById("eventList");
-  const events = JSON.parse(
-    localStorage.getItem("kisingoEvents") || "[]"
-  );
+// Announcements
 
-  list.replaceChildren();
+function addAnnouncement() {
+  const title = document.getElementById("newsTitle").value.trim();
+  const message = document.getElementById("newsMessage").value.trim();
+  if (!title || !message) return alert("Enter a title and message.");
 
-  events.sort((a, b) => a.date.localeCompare(b.date));
-
-  events.forEach(event => {
-    const card = document.createElement("div");
-    card.className = "event-card";
-
-    const heading = document.createElement("h3");
-    heading.textContent = event.name;
-
-    const details = document.createElement("p");
-    details.textContent = event.type + " • " + event.date;
-
-    const approval = document.createElement("p");
-    approval.textContent = "⏳ " + event.approval;
-
-    card.append(heading, details, approval);
-    list.appendChild(card);
-  });
+  const news = getData("kfNews");
+  news.push({title, message, approval:"Pending"});
+  if (saveData("kfNews", news)) {
+    document.getElementById("newsTitle").value = "";
+    document.getElementById("newsMessage").value = "";
+    renderAll();
+  }
 }
 
-showFamilyEvents();
-</script>
-<section class="family-announcements">
-  <h1>📢 FAMILY ANNOUNCEMENTS</h1>
-  <p>Important news for our family.</p>
+// Library
 
-  <div class="announcement-form">
-    <h2>Suggest an announcement</h2>
+function addLibrary() {
+  const category = document.getElementById("libCategory").value;
+  const title = document.getElementById("libTitle").value.trim();
+  const content = document.getElementById("libContent").value.trim();
+  if (!title || !content) return alert("Enter a title and note.");
 
-    <input id="announcementTitle"
-      type="text" placeholder="Announcement title">
-
-    <textarea id="announcementMessage"
-      placeholder="Write your announcement..."></textarea>
-
-    <button onclick="submitAnnouncement()">
-      SUBMIT FOR PARENT APPROVAL
-    </button>
-
-    <p id="announcementStatus"></p>
-  </div>
-
-  <h2>ANNOUNCEMENT BOARD</h2>
-  <div id="announcementList"></div>
-
-  <p class="announcement-note">
-    Demo only: suggestions stay in this browser.
-    Parent approval and family sharing are not connected.
-  </p>
-</section>
-
-<style>
-.family-announcements {
-  background: #080808;
-  color: #d4af37;
-  text-align: center;
-  padding: 35px 15px;
+  const notes = getData("kfLibrary");
+  notes.push({category, title, content, approval:"Pending"});
+  if (saveData("kfLibrary", notes)) {
+    document.getElementById("libTitle").value = "";
+    document.getElementById("libContent").value = "";
+    renderAll();
+  }
 }
-.announcement-form {
-  max-width: 450px;
-  margin: 20px auto;
-  padding: 20px;
-  border: 1px solid #d4af37;
-  border-radius: 12px;
-}
-.announcement-form input,
-.announcement-form textarea {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 12px;
-  margin: 10px 0;
-}
-.announcement-form textarea {
-  min-height: 110px;
-}
-.announcement-form button {
-  width: 100%;
-  padding: 13px;
-  background: #d4af37;
-  color: black;
-  border: 0;
-  border-radius: 7px;
-  font-weight: bold;
-}
-.announcement-card {
-  max-width: 450px;
-  margin: 12px auto;
-  padding: 15px;
-  background: #191919;
-  border: 1px solid #d4af37;
-  border-radius: 10px;
-  overflow-wrap: anywhere;
-}
-.announcement-card p {
-  color: white;
-}
-.announcement-note {
-  color: #aaa;
-  font-size: 12px;
-}
-</style>
-
+  </script>
+  
 <script>
-function submitAnnouncement() {
-  const title = document.getElementById("announcementTitle").value.trim();
-  const message = document.getElementById("announcementMessage").value.trim();
-  const status = document.getElementById("announcementStatus");
+// IMAGE HANDLING
+// Accepts images up to 7 MB and compresses them for browser storage.
 
-  if (!title || !message) {
-    status.textContent = "Please complete both fields.";
-    return;
-  }
+function readFamilyImage(file) {
+  return new Promise((resolve, reject) => {
+    if (!file || !file.type.startsWith("image/")) {
+      reject("Please choose a valid image.");
+      return;
+    }
 
-  const items = JSON.parse(
-    localStorage.getItem("kisingoAnnouncements") || "[]"
-  );
+    if (file.size > 7 * 1024 * 1024) {
+      reject("The picture must be 7 MB or smaller.");
+      return;
+    }
 
-  items.push({
-    title: title,
-    message: message,
-    approval: "Pending parent approval"
-  });
+    const reader = new FileReader();
 
-  localStorage.setItem("kisingoAnnouncements", JSON.stringify(items));
+    reader.onload = () => {
+      const img = new Image();
 
-  document.getElementById("announcementTitle").value = "";
-  document.getElementById("announcementMessage").value = "";
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        const scale = Math.min(1, 900 / Math.max(img.width, img.height));
 
-  status.textContent = "Suggestion saved!";
-  showAnnouncements();
-}
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
 
-function showAnnouncements() {
-  const list = document.getElementById("announcementList");
-  const items = JSON.parse(
-    localStorage.getItem("kisingoAnnouncements") || "[]"
-  );
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
 
-  list.replaceChildren();
+        resolve(canvas.toDataURL("image/jpeg", 0.75));
+      };
 
-  items.forEach(item => {
-    const card = document.createElement("div");
-    card.className = "announcement-card";
+      img.onerror = () => reject("Could not read that picture.");
+      img.src = reader.result;
+    };
 
-    const heading = document.createElement("h3");
-    heading.textContent = item.title;
-
-    const message = document.createElement("p");
-    message.textContent = item.message;
-
-    const approval = document.createElement("p");
-    approval.textContent = "⏳ " + item.approval;
-
-    card.append(heading, message, approval);
-    list.appendChild(card);
+    reader.onerror = () => reject("Could not open that picture.");
+    reader.readAsDataURL(file);
   });
 }
 
-showAnnouncements();
-</script>
-<section class="family-library">
-  <h1>📚 FAMILY LIBRARY</h1>
-  <p>Our values, guidance and family knowledge.</p>
+// PROFILE
 
-  <div class="library-form">
-    <h2>Add a library note</h2>
+async function saveProfile() {
+  const name = document.getElementById("profileName").value.trim();
+  const bio = document.getElementById("profileBio").value.trim();
+  const file = document.getElementById("profilePhoto").files[0];
 
-    <select id="libraryCategory">
-      <option>Family Rules</option>
-      <option>Family Values</option>
-      <option>Important Contacts</option>
-      <option>Family Guidance</option>
-      <option>Family Notes</option>
-    </select>
+  if (!name) return alert("Enter your display name.");
 
-    <input id="libraryTitle"
-      type="text" placeholder="Note title">
-
-    <textarea id="libraryContent"
-      placeholder="Write your note here..."></textarea>
-
-    <button onclick="saveLibraryNote()">
-      SAVE DEMO NOTE
-    </button>
-
-    <p id="libraryStatus"></p>
-  </div>
-
-  <h2>OUR FAMILY COLLECTION</h2>
-  <div id="libraryList"></div>
-
-  <p class="library-warning">
-    DEMO ONLY: Notes are stored in this browser.
-    Parent-only permissions and private storage are not connected.
-    Do not enter real private contacts or sensitive information.
-  </p>
-</section>
-
-<style>
-.family-library {
-  background: #080808;
-  color: #d4af37;
-  text-align: center;
-  padding: 35px 15px;
-}
-.library-form {
-  max-width: 450px;
-  margin: 20px auto;
-  padding: 20px;
-  border: 1px solid #d4af37;
-  border-radius: 12px;
-}
-.library-form input,
-.library-form select,
-.library-form textarea {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 12px;
-  margin: 10px 0;
-}
-.library-form textarea {
-  min-height: 110px;
-}
-.library-form button {
-  width: 100%;
-  padding: 13px;
-  background: #d4af37;
-  border: 0;
-  border-radius: 7px;
-  font-weight: bold;
-}
-.library-card {
-  max-width: 450px;
-  margin: 12px auto;
-  padding: 15px;
-  background: #191919;
-  border: 1px solid #d4af37;
-  border-radius: 10px;
-  overflow-wrap: anywhere;
-}
-.library-card p {
-  color: white;
-}
-.library-warning {
-  color: #aaa;
-  font-size: 12px;
-}
-</style>
-
-<script>
-function saveLibraryNote() {
-  const category = document.getElementById("libraryCategory").value;
-  const title = document.getElementById("libraryTitle").value.trim();
-  const content = document.getElementById("libraryContent").value.trim();
-  const status = document.getElementById("libraryStatus");
-
-  if (!title || !content) {
-    status.textContent = "Please complete both fields.";
-    return;
-  }
-
-  const notes = JSON.parse(
-    localStorage.getItem("kisingoLibrary") || "[]"
-  );
-
-  notes.push({ category, title, content });
-
+  let photo = "";
   try {
-    localStorage.setItem("kisingoLibrary", JSON.stringify(notes));
-    document.getElementById("libraryTitle").value = "";
-    document.getElementById("libraryContent").value = "";
-    status.textContent = "Demo note saved!";
-    showLibraryNotes();
+    if (file) photo = await readFamilyImage(file);
+
+    const old = JSON.parse(localStorage.getItem("kfProfile") || "null");
+    if (!photo && old) photo = old.photo || "";
+
+    const profile = {name, bio, photo};
+
+    if (saveData("kfProfile", profile)) {
+      document.getElementById("profileStatus").textContent =
+        "Profile saved on this device.";
+      showProfile();
+    }
   } catch (error) {
-    status.textContent = "Browser storage is full.";
+    alert(error);
   }
 }
 
-function showLibraryNotes() {
-  const list = document.getElementById("libraryList");
-  const notes = JSON.parse(
-    localStorage.getItem("kisingoLibrary") || "[]"
-  );
-
-  list.replaceChildren();
-
-  notes.forEach(note => {
-    const card = document.createElement("div");
-    card.className = "library-card";
-
-    const heading = document.createElement("h3");
-    heading.textContent = note.title;
-
-    const category = document.createElement("p");
-    category.textContent = note.category;
-
-    const content = document.createElement("p");
-    content.textContent = note.content;
-
-    card.append(heading, category, content);
-    list.appendChild(card);
-  });
-}
-
-showLibraryNotes();
-</script>
-<section class="parent-admin">
-  <h1>👑 PARENT CONTROL CENTRE</h1>
-  <p>MUM & DAD — FAMILY ADMINISTRATION</p>
-
-  <div class="admin-welcome">
-    <h2>Welcome, Parent Administrators</h2>
-    <p>Review family suggestions below.</p>
-  </div>
-
-  <div class="admin-section">
-    <h2>📅 Calendar Requests</h2>
-    <div id="adminEvents"></div>
-  </div>
-
-  <div class="admin-section">
-    <h2>📢 Announcement Requests</h2>
-    <div id="adminAnnouncements"></div>
-  </div>
-
-  <div class="admin-section">
-    <h2>📸 Memory Submissions</h2>
-    <div id="adminMemories"></div>
-  </div>
-
-  <div class="admin-section">
-    <h2>📚 Family Library</h2>
-    <p>Library notes saved in this browser:</p>
-    <div id="adminLibrary"></div>
-  </div>
-
-  <div class="admin-warning">
-    DEMO MODE: This panel is not password-protected.
-    Approval changes are local to this browser only.
-    It does not provide real parent permissions or family-wide sharing.
-  </div>
-</section>
-
-<style>
-.parent-admin {
-  background: #080808;
-  color: #d4af37;
-  padding: 35px 15px;
-  text-align: center;
-}
-.admin-welcome,
-.admin-section {
-  max-width: 600px;
-  margin: 18px auto;
-  padding: 20px;
-  background: #171717;
-  border: 1px solid #d4af37;
-  border-radius: 12px;
-}
-.admin-item {
-  padding: 14px;
-  margin: 12px 0;
-  background: #252525;
-  color: white;
-  border-radius: 8px;
-  overflow-wrap: anywhere;
-}
-.admin-item button {
-  background: #d4af37;
-  color: black;
-  border: none;
-  padding: 10px 15px;
-  margin: 5px;
-  border-radius: 6px;
-  font-weight: bold;
-}
-.admin-warning {
-  max-width: 600px;
-  margin: 20px auto;
-  padding: 12px;
-  color: #ffcc80;
-  border: 1px solid #a87922;
-  border-radius: 8px;
-  font-size: 12px;
-}
-</style>
-
-<script>
-function adminGet(key) {
+function showProfile() {
+  let profile;
   try {
-    return JSON.parse(localStorage.getItem(key) || "[]");
-  } catch {
-    return [];
+    profile = JSON.parse(localStorage.getItem("kfProfile") || "null");
+  } catch (error) {
+    profile = null;
   }
-}
-
-function adminSave(key, items) {
-  localStorage.setItem(key, JSON.stringify(items));
-}
-
-function adminCard(container, title, details, action) {
-  const card = document.createElement("div");
-  card.className = "admin-item";
-
-  const heading = document.createElement("h3");
-  heading.textContent = title;
-
-  const description = document.createElement("p");
-  description.textContent = details;
-
-  card.append(heading, description);
-
-  if (action) {
-    const button = document.createElement("button");
-    button.textContent = "MARK APPROVED";
-    button.onclick = action;
-    card.appendChild(button);
-  }
-
-  container.appendChild(card);
-}
-
-function loadParentPanel() {
-  const eventsBox = document.getElementById("adminEvents");
-  const announcementsBox = document.getElementById("adminAnnouncements");
-  const memoriesBox = document.getElementById("adminMemories");
-  const libraryBox = document.getElementById("adminLibrary");
-
-  [eventsBox, announcementsBox, memoriesBox, libraryBox]
-    .forEach(box => box.replaceChildren());
-
-  const events = adminGet("kisingoEvents");
-  const announcements = adminGet("kisingoAnnouncements");
-  const memories = adminGet("kisingoMemories");
-  const notes = adminGet("kisingoLibrary");
-
-  let count = 0;
-
-  events.forEach((item, index) => {
-    if (item.approval === "Approved") return;
-    count++;
-    adminCard(
-      eventsBox,
-      item.name,
-      item.type + " • " + item.date + " • Pending review",
-      () => {
-        events[index].approval = "Approved";
-        adminSave("kisingoEvents", events);
-        loadParentPanel();
-      }
-    );
-  });
-
-  announcements.forEach((item, index) => {
-    if (item.approval === "Approved") return;
-    count++;
-    adminCard(
-      announcementsBox,
-      item.title,
-      item.message,
-      () => {
-        announcements[index].approval = "Approved";
-        adminSave("kisingoAnnouncements", announcements);
-        loadParentPanel();
-      }
-    );
-  });
-
-  memories.forEach((item, index) => {
-    if (item.approval === "Approved") return;
-    count++;
-    adminCard(
-      memoriesBox,
-      "Family memory",
-      item.caption || "Photo submission",
-      () => {
-        memories[index].approval = "Approved";
-        adminSave("kisingoMemories", memories);
-        loadParentPanel();
-      }
-    );
-  });
-
-  notes.forEach(item => {
-    adminCard(
-      libraryBox,<section class="parent-admin">
-  <h1>👑 PARENT CONTROL CENTRE</h1>
-  <p>MUM & DAD — FAMILY ADMINISTRATION</p>
-
-  <div class="admin-welcome">
-    <h2>Welcome, Parent Administrators</h2>
-    <p>Review family suggestions below.</p>
-  </div>
-
-  <div class="admin-section">
-    <h2>📅 Calendar Requests</h2>
-    <div id="adminEvents"></div>
-  </div>
-
-  <div class="admin-section">
-    <h2>📢 Announcement Requests</h2>
-    <div id="adminAnnouncements"></div>
-  </div>
-
-  <div class="admin-section">
-    <h2>📸 Memory Submissions</h2>
-    <div id="adminMemories"></div>
-  </div>
-
-  <div class="admin-section">
-    <h2>📚 Family Library</h2>
-    <p>Library notes saved in this browser:</p>
-    <div id="adminLibrary"></div>
-  </div>
-
-  <div class="admin-warning">
-    DEMO MODE: This panel is not password-protected.
-    Approval changes are local to this browser only.
-    It does not provide real parent permissions or family-wide sharing.
-  </div>
-</section>
-
-<style>
-.parent-admin {
-  background: #080808;
-  color: #d4af37;
-  padding: 35px 15px;
-  text-align: center;
-}
-.admin-welcome,
-.admin-section {
-  max-width: 600px;
-  margin: 18px auto;
-  padding: 20px;
-  background: #171717;
-  border: 1px solid #d4af37;
-  border-radius: 12px;
-}
-.admin-item {
-  padding: 14px;
-  margin: 12px 0;
-  background: #252525;
-  color: white;
-  border-radius: 8px;
-  overflow-wrap: anywhere;
-}
-.admin-item button {
-  background: #d4af37;
-  color: black;
-  border: none;
-  padding: 10px 15px;
-  margin: 5px;
-  border-radius: 6px;
-  font-weight: bold;
-}
-.admin-warning {
-  max-width: 600px;
-  margin: 20px auto;
-  padding: 12px;
-  color: #ffcc80;
-  border: 1px solid #a87922;
-  border-radius: 8px;
-  font-size: 12px;
-}
-</style>
-
-<script>
-function adminGet(key) {
-  try {
-    return JSON.parse(localStorage.getItem(key) || "[]");
-  } catch {
-    return [];
-  }
-}
-
-function adminSave(key, items) {
-  localStorage.setItem(key, JSON.stringify(items));
-}
-
-function adminCard(container, title, details, action) {
-  const card = document.createElement("div");
-  card.className = "admin-item";
-
-  const heading = document.createElement("h3");
-  heading.textContent = title;
-
-  const description = document.createElement("p");
-  description.textContent = details;
-
-  card.append(heading, description);
-
-  if (action) {
-    const button = document.createElement("button");
-    button.textContent = "MARK APPROVED";
-    button.onclick = action;
-    card.appendChild(button);
-  }
-
-  container.appendChild(card);
-}
-
-function loadParentPanel() {
-  const eventsBox = document.getElementById("adminEvents");
-  const announcementsBox = document.getElementById("adminAnnouncements");
-  const memoriesBox = document.getElementById("adminMemories");
-  const libraryBox = document.getElementById("adminLibrary");
-
-  [eventsBox, announcementsBox, memoriesBox, libraryBox]
-    .forEach(box => box.replaceChildren());
-
-  const events = adminGet("kisingoEvents");
-  const announcements = adminGet("kisingoAnnouncements");
-  const memories = adminGet("kisingoMemories");
-  const notes = adminGet("kisingoLibrary");
-
-  let count = 0;
-
-  events.forEach((item, index) => {
-    if (item.approval === "Approved") return;
-    count++;
-    adminCard(
-      eventsBox,
-      item.name,
-      item.type + " • " + item.date + " • Pending review",
-      () => {
-        events[index].approval = "Approved";
-        adminSave("kisingoEvents", events);
-        loadParentPanel();
-      }
-    );
-  });
-
-  announcements.forEach((item, index) => {
-    if (item.approval === "Approved") return;
-    count++;
-    adminCard(
-      announcementsBox,
-      item.title,
-      item.message,
-      () => {
-        announcements[index].approval = "Approved";
-        adminSave("kisingoAnnouncements", announcements);
-        loadParentPanel();
-      }
-    );
-  });
-
-  memories.forEach((item, index) => {
-    if (item.approval === "Approved") return;
-    count++;
-    adminCard(
-      memoriesBox,
-      "Family memory",
-      item.caption || "Photo submission",
-      () => {
-        memories[index].approval = "Approved";
-        adminSave("kisingoMemories", memories);
-        loadParentPanel();
-      }
-    );
-  });
-
-  notes.forEach(item => {
-    adminCard(
-      libraryBox,
-      item.title,
-      item.category + " • " + item.content
-    );
-  });
-
-  if (!events.length) eventsBox.textContent = "No calendar requests yet.";
-  if (!announcements.length) announcementsBox.textContent = "No announcements yet.";
-  if (!memories.length) memoriesBox.textContent = "No memories submitted yet.";
-  if (!notes.length) libraryBox.textContent = "No library notes yet.";
-}
-
-loadParentPanel();
-</script>
-      item.title,
-      item.category + " • " + item.content
-    );
-  });
-
-  if (!events.length) eventsBox.textContent = "No calendar requests yet.";
-  if (!announcements.length) announcementsBox.textContent = "No announcements yet.";
-  if (!memories.length) memoriesBox.textContent = "No memories submitted yet.";
-  if (!notes.length) libraryBox.textContent = "No library notes yet.";
-}
-
-loadParentPanel();
-<style>
-.kf-extra {
-  background: #111;
-  color: #f5d47a;
-  border: 1px solid #b58b35;
-  border-radius: 14px;
-  padding: 18px;
-  margin: 18px 0;
-  font-family: Arial, sans-serif;
-}
-.kf-extra input, .kf-extra button {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 12px;
-  margin: 7px 0;
-  border-radius: 8px;
-}
-.kf-extra input {
-  background: #222;
-  color: white;
-  border: 1px solid #8b6b2b;
-}
-.kf-extra button {
-  background: #c69b3c;
-  color: #111;
-  border: 0;
-  font-weight: bold;
-}
-.kf-note {
-  background: #222;
-  padding: 10px;
-  border-radius: 8px;
-  margin: 8px 0;
-  color: white;
-}
-.kf-extra h2 { color: #f5d47a; }
-</style>
-
-<section class="kf-extra">
-  <h2>🔔 Family Notifications</h2>
-  <p>Your family updates appear here.</p>
-  <div id="kfNotifications"></div>
-  <button onclick="kfRefreshNotifications()">Refresh Notifications</button>
-</section>
-
-<section class="kf-extra">
-  <h2>👤 My Profile</h2>
-  <label>Display name</label>
-  <input id="kfProfileName" placeholder="Enter your display name">
-  <label>About me</label>
-  <input id="kfProfileAbout" placeholder="Write a short introduction">
-  <button onclick="kfSaveProfile()">Save Profile</button>
-  <p id="kfProfileStatus"></p>
-  <div id="kfProfileDisplay"></div>
-</section>
-
-<script>
-function kfRefreshNotifications() {
-  const box = document.getElementById("kfNotifications");
-  const keys = [
-    ["kisingoEvents", "Calendar event"],
-    ["kisingoAnnouncements", "Announcement"],
-    ["kisingoMemories", "Family memory"]
-  ];
-
-  let updates = [];
-
-  keys.forEach(([key, label]) => {
-    try {
-      const items = JSON.parse(localStorage.getItem(key) || "[]");
-      items.forEach(item => {
-        updates.push({
-          label,
-          title: item.title || item.name || item.caption || "New family update",
-          status: item.approval || "Saved"
-        });
-      });
-    } catch (error) {}
-  });
-
-  box.innerHTML = "";
-
-  if (!updates.length) {
-    box.innerHTML = '<p class="kf-note">No updates yet.</p>';
-    return;
-  }
-
-  updates.reverse().forEach(item => {
-    const note = document.createElement("div");
-    note.className = "kf-note";
-    note.textContent = item.label + ": " + item.title +
-      " — " + item.status;
-    box.appendChild(note);
-  });
-}
-
-function kfSaveProfile() {
-  const name = document.getElementById("kfProfileName").value.trim();
-  const about = document.getElementById("kfProfileAbout").value.trim();
-
-  if (!name) {
-    alert("Please enter a display name.");
-    return;
-  }
-
-  localStorage.setItem("kfDemoProfile", JSON.stringify({name, about}));
-  document.getElementById("kfProfileStatus").textContent =
-    "Profile saved on this device!";
-  kfShowProfile();
-}
-
-function kfShowProfile() {
-  const profile = JSON.parse(
-    localStorage.getItem("kfDemoProfile") || "null"
-  );
 
   if (!profile) return;
 
-  document.getElementById("kfProfileName").value = profile.name;
-  document.getElementById("kfProfileAbout").value = profile.about || "";
+  document.getElementById("profileName").value = profile.name || "";
+  document.getElementById("profileBio").value = profile.bio || "";
 
-  document.getElementById("kfProfileDisplay").textContent =
-    "Welcome, " + profile.name + "! " + (profile.about || "");
+  const preview = document.getElementById("profilePreview");
+  if (profile.photo) preview.src = profile.photo;
 }
 
-kfRefreshNotifications();
-kfShowProfile();
-</script>
-</body>
+// FAMILY DIRECTORY
 
-</script>
-<style>
-#kfProfilePreview {
-  width: 110px;
-  height: 110px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 3px solid #d4af37;
-  display: block;
-  margin: 12px auto;
-  background: #222;
-}
-</style>
+async function addMember() {
+  const name = document.getElementById("memberName").value.trim();
+  const role = document.getElementById("memberRole").value;
+  const bio = document.getElementById("memberBio").value.trim();
+  const file = document.getElementById("memberPhoto").files[0];
 
-<section class="kf-extra">
-  <h2>📸 Profile Picture</h2>
-  <img id="kfProfilePreview" alt="Profile picture"
-       src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='110' height='110'%3E%3Crect width='100%25' height='100%25' fill='%23222'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' font-size='42' fill='%23d4af37'%3E%3F%3C/text%3E%3C/svg%3E">
-  <input type="file" id="kfProfilePhoto" accept="image/*">
-  <button onclick="kfSavePhoto()">Save Profile Picture</button>
-  <p id="kfPhotoStatus"></p>
-</section>
+  if (!name || !role) return alert("Enter a name and family role.");
 
-<script>
-function kfSavePhoto() {
-  const file = document.getElementById("kfProfilePhoto").files[0];
-
-  if (!file) {
-    alert("Choose a picture first.");
-    return;
+  const members = getData("kfDirectory");
+  if (members.some(m => m.name.toLowerCase() === name.toLowerCase())) {
+    return alert("That name is already in the directory.");
   }
 
-  if (!file.type.startsWith("image/") || file.size > 1024 * 1024) {
-    alert("Choose an image smaller than 1 MB.");
-    return;
-  }
-
-  const reader = new FileReader();
-
-  reader.onload = function() {
-    document.getElementById("kfProfilePreview").src = reader.result;
-    document.getElementById("kfPhotoStatus").textContent =
-      "Picture selected for this device!";
-  };
-
-  reader.readAsDataURL(file);
-}
-</script>
-</body>
-alert("Choose an image up to 7 MB.");if (!file.type.startsWith("image/") || file.size > 7 * 1024 * 1024) {
-
-<style>
-.kf-directory {
-  background:#101010;
-  color:#f5d47a;
-  border:1px solid #b58b35;
-  border-radius:16px;
-  padding:18px;
-  margin:18px 0;
-  font-family:Arial,sans-serif;
-}
-.kf-directory input,
-.kf-directory select,
-.kf-directory textarea {
-  box-sizing:border-box;
-  width:100%;
-  padding:12px;
-  margin:7px 0;
-  border-radius:8px;
-  background:#222;
-  color:white;
-  border:1px solid #b58b35;
-}
-.kf-directory button {
-  width:100%;
-  padding:12px;
-  margin-top:8px;
-  border:0;
-  border-radius:8px;
-  background:#c69b3c;
-  color:#111;
-  font-weight:bold;
-}
-.kf-member {
-  background:#222;
-  border:1px solid #765b29;
-  border-radius:12px;
-  padding:12px;
-  margin:12px 0;
-  color:white;
-  text-align:center;
-}
-.kf-member img {
-  width:85px;
-  height:85px;
-  border-radius:50%;
-  object-fit:cover;
-  border:2px solid #d4af37;
-}
-</style>
-
-<section class="kf-directory">
-  <h2>👑 FAMILY MEMBERS</h2>
-  <p>Create your own family directory profile.</p>
-
-  <input id="kfMemberName" placeholder="Your full name">
-
-  <select id="kfMemberRole">
-    <option value="">Choose your family role</option>
-    <option>Mother</option>
-    <option>Father</option>
-    <option>Son</option>
-    <option>Daughter</option>
-    <option>Other family member</option>
-  </select>
-
-  <textarea id="kfMemberBio" placeholder="Tell your family something about you"></textarea>
-
-  <label>Choose your profile picture</label>
-  <input id="kfMemberPhoto" type="file" accept="image/*">
-
-  <button onclick="kfAddMember()">Save My Profile</button>
-  <p id="kfMemberStatus"></p>
-
-  <h3>Our Family</h3>
-  <div id="kfMemberList"></div>
-</section>
-
-<script>
-function kfGetMembers() {
   try {
-    return JSON.parse(localStorage.getItem("kfFamilyMembers") || "[]");
-  } catch(e) {
-    return [];
-  }
-}
-
-function kfRenderMembers() {
-  const list = document.getElementById("kfMemberList");
-  list.innerHTML = "";
-
-  kfGetMembers().forEach(member => {
-    const card = document.createElement("div");
-    card.className = "kf-member";
-
-    const photo = document.createElement("img");
-    photo.alt = "Family member picture";
-    if(member.photo) photo.src = member.photo;
-
-    const name = document.createElement("h3");
-    name.textContent = member.name;
-
-    const role = document.createElement("p");
-    role.textContent = member.role;
-
-    const bio = document.createElement("p");
-    bio.textContent = member.bio;
-
-    card.append(photo, name, role, bio);
-    list.appendChild(card);
-  });
-
-  if(!list.children.length) {
-    list.textContent = "No family profiles added yet.";
-  }
-}
-
-function kfAddMember() {
-  const name = document.getElementById("kfMemberName").value.trim();
-  const role = document.getElementById("kfMemberRole").value;
-  const bio = document.getElementById("kfMemberBio").value.trim();
-  const file = document.getElementById("kfMemberPhoto").files[0];
-
-  if(!name || !role) {
-    alert("Please enter your name and family role.");
-    return;
-  }
-
-  if(file && (!file.type.startsWith("image/") ||
-      file.size > 7 * 1024 * 1024)) {
-    alert("Choose an image up to 7 MB.");
-    return;
-  }
-
-  function saveMember(photo) {
-    const members = kfGetMembers();
+    const photo = file ? await readFamilyImage(file) : "";
     members.push({name, role, bio, photo});
-    try {
-      localStorage.setItem("kfFamilyMembers", JSON.stringify(members));
-      document.getElementById("kfMemberStatus").textContent =
-        "Your profile has been saved on this device!";
-      document.getElementById("kfMemberName").value = "";
-      document.getElementById("kfMemberRole").value = "";
-      document.getElementById("kfMemberBio").value = "";
-      document.getElementById("kfMemberPhoto").value = "";
-      kfRenderMembers();
-    } catch(e) {
-      alert("Storage is full. Try a smaller picture.");
+
+    if (saveData("kfDirectory", members)) {
+      document.getElementById("memberName").value = "";
+      document.getElementById("memberRole").value = "";
+      document.getElementById("memberBio").value = "";
+      document.getElementById("memberPhoto").value = "";
+      renderMembers();
     }
-  }
-
-  if(file) {
-    const reader = new FileReader();
-    reader.onload = () => saveMember(reader.result);
-    reader.readAsDataURL(file);
-  } else {
-    saveMember("");
+  } catch (error) {
+    alert(error);
   }
 }
 
-kfRenderMembers();
-</script>
-</body>
-function kfEditMember() {
-  const members = kfGetMembers();
-  const name = prompt("Enter the exact name of the profile to edit:");
+function renderMembers() {
+  const query = document.getElementById("memberSearch").value
+    .trim().toLowerCase();
 
-  if (!name) return;
-
-  const index = members.findIndex(
-    member => member.name.toLowerCase() === name.trim().toLowerCase()
+  const members = getData("kfDirectory").filter(m =>
+    m.name.toLowerCase().includes(query) ||
+    m.role.toLowerCase().includes(query)
   );
 
-  if (index === -1) {
-    alert("Profile not found.");
-    return;
-  }
-
-  const member = members[index];
-
-  const newName = prompt("New name:", member.name);
-  if (newName === null || !newName.trim()) return;
-
-  const newRole = prompt("New family role:", member.role);
-  if (newRole === null || !newRole.trim()) return;
-
-  const newBio = prompt("New bio:", member.bio);
-  if (newBio === null) return;
-
-  members[index] = {
-    ...member,
-    name: newName.trim(),
-    role: newRole.trim(),
-    bio: newBio.trim()
-  };
-
-  localStorage.setItem("kfFamilyMembers", JSON.stringify(members));
-  kfRenderMembers();
-  alert("Profile updated!");
-}
-
-function kfDeleteMember() {
-  const members = kfGetMembers();
-  const name = prompt("Enter the exact name of the profile to delete:");
-
-  if (!name) return;
-
-  const index = members.findIndex(
-    member => member.name.toLowerCase() === name.trim().toLowerCase()
-  );
-
-  if (index === -1) {
-    alert("Profile not found.");
-    return;
-  }
-
-  if (!confirm("Delete this profile from this device?")) return;
-
-  members.splice(index, 1);
-  localStorage.setItem("kfFamilyMembers", JSON.stringify(members));
-  kfRenderMembers();
-  alert("Profile deleted.");
-}<button onclick="kfEditMember()">✏️ Edit Profile</button>
-<button onclick="kfDeleteMember()">🗑️ Delete Profile</but
-<input
-  id="kfFamilySearch"
-  type="search"
-  placeholder="🔎 Search family members..."
-  oninput="kfSearchMembers()"
->
-
-function kfSearchMembers() {
-  const query = document.getElementById("kfFamilySearch")
-    .value.toLowerCase().trim();
-
-  const members = kfGetMembers();
-  const list = document.getElementById("kfMemberList");
+  const list = document.getElementById("memberList");
   list.innerHTML = "";
 
-  const filtered = members.filter(member =>
-    member.name.toLowerCase().includes(query) ||
-    member.role.toLowerCase().includes(query)
-  );
-
-  filtered.forEach(member => {
+  members.forEach(member => {
     const card = document.createElement("div");
-    card.className = "kf-member";
+    card.className = "card";
 
-    const photo = document.createElement("img");
-    photo.alt = "Family member picture";
-    if (member.photo) photo.src = member.photo;
+    if (member.photo) {
+      const img = document.createElement("img");
+      img.src = member.photo;
+      img.alt = "Family member";
+      card.appendChild(img);
+    }
 
     const name = document.createElement("h3");
     name.textContent = member.name;
@@ -1795,14 +558,226 @@ function kfSearchMembers() {
     role.textContent = member.role;
 
     const bio = document.createElement("p");
-    bio.textContent = member.bio;
+    bio.textContent = member.bio || "";
 
-    card.append(photo, name, role, bio);
+    card.append(name, role, bio);
     list.appendChild(card);
   });
 
-  if (!filtered.length) {
-    list.textContent = "No matching family members found.";
+  if (!members.length) list.textContent = "No matching family members.";
+}
+
+// FAMILY GALLERY
+
+async function addGalleryPhoto() {
+  const caption = document.getElementById("galleryCaption").value.trim();
+  const file = document.getElementById("galleryPhoto").files[0];
+
+  if (!file) return alert("Choose a photo first.");
+
+  try {
+    const photo = await readFamilyImage(file);
+    const photos = getData("kfGallery");
+
+    photos.push({
+      caption: caption || "Family photo",
+      photo,
+      date: new Date().toLocaleDateString()
+    });
+
+    if (saveData("kfGallery", photos)) {
+      document.getElementById("galleryCaption").value = "";
+      document.getElementById("galleryPhoto").value = "";
+      renderGallery();
+    }
+  } catch (error) {
+    alert(error);
   }
 }
+
+function renderGallery() {
+  const list = document.getElementById("galleryList");
+  list.innerHTML = "";
+
+  getData("kfGallery").forEach(item => {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const img = document.createElement("img");
+    img.src = item.photo;
+    img.alt = "Family gallery photo";
+    img.style.width = "100%";
+    img.style.height = "auto";
+    img.style.borderRadius = "8px";
+
+    const caption = document.createElement("p");
+    caption.textContent = item.caption;
+
+    const date = document.createElement("small");
+    date.textContent = item.date;
+
+    card.append(img, caption, date);
+    list.appendChild(card);
+  });
+
+  if (!list.children.length) list.textContent = "No family photos yet.";
+}
+
+// PARENT DEMONSTRATION APPROVALS
+
+function approveItem(key, index) {
+  const items = getData(key);
+
+  if (!items[index]) return;
+
+  items[index].approval = "Approved";
+
+  if (saveData(key, items)) renderAll();
+}
+
+function renderAdminList(elementId, key, titleField) {
+  const list = document.getElementById(elementId);
+  const items = getData(key);
+
+  list.innerHTML = "";
+
+  items.forEach((item, index) => {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const title = document.createElement("b");
+    title.textContent = item[titleField] || "Request";
+
+    const status = document.createElement("p");
+    status.textContent = "Status: " + (item.approval || item.status || "Saved");
+
+    card.append(title, status);
+
+    if (item.approval === "Pending" || item.status === "Pending") {
+      const button = document.createElement("button");
+      button.textContent = "Approve";
+      button.onclick = () => {
+        const actualKey = key;
+        const actualItems = getData(actualKey);
+        if (!actualItems[index]) return;
+
+        if (actualKey === "kfUsers") {
+          actualItems[index].status = "Approved";
+        } else {
+          actualItems[index].approval = "Approved";
+        }
+
+        if (saveData(actualKey, actualItems)) renderAll();
+      };
+      card.appendChild(button);
+    }
+
+    list.appendChild(card);
+  });
+
+  if (!items.length) list.textContent = "No submissions yet.";
+}
+
+// CALENDAR, NEWS AND LIBRARY DISPLAY
+
+function renderEvents() {
+  const events = getData("kfEvents").filter(e => e.approval === "Approved");
+  document.getElementById("eventList").innerHTML =
+    events.map(e => makeCard(e.name, e.type + " · " + e.date)).join("") ||
+    "<p>No approved events yet.</p>";
+}
+
+function renderNews() {
+  const news = getData("kfNews").filter(n => n.approval === "Approved");
+  document.getElementById("newsList").innerHTML =
+    news.map(n => makeCard(n.title, n.message)).join("") ||
+    "<p>No approved announcements yet.</p>";
+}
+
+function renderLibrary() {
+  const notes = getData("kfLibrary").filter(n => n.approval === "Approved");
+  document.getElementById("libraryList").innerHTML =
+    notes.map(n => makeCard(n.title, n.category + " · " + n.content)).join("") ||
+    "<p>No approved library notes yet.</p>";
+}
+
+function renderMemories() {
+  const memories = getData("kfMemories").filter(
+    m => m.approval === "Approved"
+  );
+
+  document.getElementById("memoryList").innerHTML =
+    memories.map(m => makeCard(m.title, m.caption)).join("") ||
+    "<p>No approved memories yet.</p>";
+}
+
+// NOTIFICATIONS
+
+function renderNotifications() {
+  const updates = [];
+
+  getData("kfEvents").filter(e => e.approval === "Approved")
+    .forEach(e => updates.push("Calendar: " + e.name + " · " + e.date));
+
+  getData("kfNews").filter(n => n.approval === "Approved")
+    .forEach(n => updates.push("Announcement: " + n.title));
+
+  getData("kfMemories").filter(m => m.approval === "Approved")
+    .forEach(m => updates.push("Memory: " + m.title));
+
+  document.getElementById("notificationList").innerHTML =
+    updates.map(x => makeCard("Family update", x)).join("") ||
+    "<p>No new notifications.</p>";
+}
+
+// DASHBOARD UPDATES
+
+function renderHomeUpdates() {
+  const updates = [
+    ...getData("kfNews").filter(n => n.approval === "Approved")
+      .map(n => "Announcement: " + n.title),
+    ...getData("kfEvents").filter(e => e.approval === "Approved")
+      .map(e => "Event: " + e.name + " · " + e.date)
+  ];
+
+  document.getElementById("homeUpdates").innerHTML =
+    updates.map(x => makeCard("Family update", x)).join("") ||
+    "No updates yet.";
+}
+
+// REFRESH EVERYTHING
+
+function renderAll() {
+  renderChat();
+  renderMembers();
+  renderGallery();
+  renderEvents();
+  renderNews();
+  renderLibrary();
+  renderMemories();
+  renderNotifications();
+  renderHomeUpdates();
+
+  renderAdminList("adminUsers", "kfUsers", "name");
+  renderAdminList("adminEvents", "kfEvents", "name");
+  renderAdminList("adminNews", "kfNews", "title");
+  renderAdminList("adminMemories", "kfMemories", "title");
+  renderAdminList("adminLibrary", "kfLibrary", "title");
+}
+
+// START WEBSITE
+
+const currentUser = localStorage.getItem("kfCurrentUser");
+if (currentUser) {
+  document.getElementById("welcome").textContent =
+    "Welcome, " + currentUser + "!";
+}
+
+showProfile();
+renderAll();
+</script>
+
+</body>
+  </html>
+  
   
