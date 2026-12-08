@@ -972,3 +972,388 @@ function showLibraryNotes() {
 
 showLibraryNotes();
 </script>
+<section class="parent-admin">
+  <h1>👑 PARENT CONTROL CENTRE</h1>
+  <p>MUM & DAD — FAMILY ADMINISTRATION</p>
+
+  <div class="admin-welcome">
+    <h2>Welcome, Parent Administrators</h2>
+    <p>Review family suggestions below.</p>
+  </div>
+
+  <div class="admin-section">
+    <h2>📅 Calendar Requests</h2>
+    <div id="adminEvents"></div>
+  </div>
+
+  <div class="admin-section">
+    <h2>📢 Announcement Requests</h2>
+    <div id="adminAnnouncements"></div>
+  </div>
+
+  <div class="admin-section">
+    <h2>📸 Memory Submissions</h2>
+    <div id="adminMemories"></div>
+  </div>
+
+  <div class="admin-section">
+    <h2>📚 Family Library</h2>
+    <p>Library notes saved in this browser:</p>
+    <div id="adminLibrary"></div>
+  </div>
+
+  <div class="admin-warning">
+    DEMO MODE: This panel is not password-protected.
+    Approval changes are local to this browser only.
+    It does not provide real parent permissions or family-wide sharing.
+  </div>
+</section>
+
+<style>
+.parent-admin {
+  background: #080808;
+  color: #d4af37;
+  padding: 35px 15px;
+  text-align: center;
+}
+.admin-welcome,
+.admin-section {
+  max-width: 600px;
+  margin: 18px auto;
+  padding: 20px;
+  background: #171717;
+  border: 1px solid #d4af37;
+  border-radius: 12px;
+}
+.admin-item {
+  padding: 14px;
+  margin: 12px 0;
+  background: #252525;
+  color: white;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.admin-item button {
+  background: #d4af37;
+  color: black;
+  border: none;
+  padding: 10px 15px;
+  margin: 5px;
+  border-radius: 6px;
+  font-weight: bold;
+}
+.admin-warning {
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 12px;
+  color: #ffcc80;
+  border: 1px solid #a87922;
+  border-radius: 8px;
+  font-size: 12px;
+}
+</style>
+
+<script>
+function adminGet(key) {
+  try {
+    return JSON.parse(localStorage.getItem(key) || "[]");
+  } catch {
+    return [];
+  }
+}
+
+function adminSave(key, items) {
+  localStorage.setItem(key, JSON.stringify(items));
+}
+
+function adminCard(container, title, details, action) {
+  const card = document.createElement("div");
+  card.className = "admin-item";
+
+  const heading = document.createElement("h3");
+  heading.textContent = title;
+
+  const description = document.createElement("p");
+  description.textContent = details;
+
+  card.append(heading, description);
+
+  if (action) {
+    const button = document.createElement("button");
+    button.textContent = "MARK APPROVED";
+    button.onclick = action;
+    card.appendChild(button);
+  }
+
+  container.appendChild(card);
+}
+
+function loadParentPanel() {
+  const eventsBox = document.getElementById("adminEvents");
+  const announcementsBox = document.getElementById("adminAnnouncements");
+  const memoriesBox = document.getElementById("adminMemories");
+  const libraryBox = document.getElementById("adminLibrary");
+
+  [eventsBox, announcementsBox, memoriesBox, libraryBox]
+    .forEach(box => box.replaceChildren());
+
+  const events = adminGet("kisingoEvents");
+  const announcements = adminGet("kisingoAnnouncements");
+  const memories = adminGet("kisingoMemories");
+  const notes = adminGet("kisingoLibrary");
+
+  let count = 0;
+
+  events.forEach((item, index) => {
+    if (item.approval === "Approved") return;
+    count++;
+    adminCard(
+      eventsBox,
+      item.name,
+      item.type + " • " + item.date + " • Pending review",
+      () => {
+        events[index].approval = "Approved";
+        adminSave("kisingoEvents", events);
+        loadParentPanel();
+      }
+    );
+  });
+
+  announcements.forEach((item, index) => {
+    if (item.approval === "Approved") return;
+    count++;
+    adminCard(
+      announcementsBox,
+      item.title,
+      item.message,
+      () => {
+        announcements[index].approval = "Approved";
+        adminSave("kisingoAnnouncements", announcements);
+        loadParentPanel();
+      }
+    );
+  });
+
+  memories.forEach((item, index) => {
+    if (item.approval === "Approved") return;
+    count++;
+    adminCard(
+      memoriesBox,
+      "Family memory",
+      item.caption || "Photo submission",
+      () => {
+        memories[index].approval = "Approved";
+        adminSave("kisingoMemories", memories);
+        loadParentPanel();
+      }
+    );
+  });
+
+  notes.forEach(item => {
+    adminCard(
+      libraryBox,<section class="parent-admin">
+  <h1>👑 PARENT CONTROL CENTRE</h1>
+  <p>MUM & DAD — FAMILY ADMINISTRATION</p>
+
+  <div class="admin-welcome">
+    <h2>Welcome, Parent Administrators</h2>
+    <p>Review family suggestions below.</p>
+  </div>
+
+  <div class="admin-section">
+    <h2>📅 Calendar Requests</h2>
+    <div id="adminEvents"></div>
+  </div>
+
+  <div class="admin-section">
+    <h2>📢 Announcement Requests</h2>
+    <div id="adminAnnouncements"></div>
+  </div>
+
+  <div class="admin-section">
+    <h2>📸 Memory Submissions</h2>
+    <div id="adminMemories"></div>
+  </div>
+
+  <div class="admin-section">
+    <h2>📚 Family Library</h2>
+    <p>Library notes saved in this browser:</p>
+    <div id="adminLibrary"></div>
+  </div>
+
+  <div class="admin-warning">
+    DEMO MODE: This panel is not password-protected.
+    Approval changes are local to this browser only.
+    It does not provide real parent permissions or family-wide sharing.
+  </div>
+</section>
+
+<style>
+.parent-admin {
+  background: #080808;
+  color: #d4af37;
+  padding: 35px 15px;
+  text-align: center;
+}
+.admin-welcome,
+.admin-section {
+  max-width: 600px;
+  margin: 18px auto;
+  padding: 20px;
+  background: #171717;
+  border: 1px solid #d4af37;
+  border-radius: 12px;
+}
+.admin-item {
+  padding: 14px;
+  margin: 12px 0;
+  background: #252525;
+  color: white;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.admin-item button {
+  background: #d4af37;
+  color: black;
+  border: none;
+  padding: 10px 15px;
+  margin: 5px;
+  border-radius: 6px;
+  font-weight: bold;
+}
+.admin-warning {
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 12px;
+  color: #ffcc80;
+  border: 1px solid #a87922;
+  border-radius: 8px;
+  font-size: 12px;
+}
+</style>
+
+<script>
+function adminGet(key) {
+  try {
+    return JSON.parse(localStorage.getItem(key) || "[]");
+  } catch {
+    return [];
+  }
+}
+
+function adminSave(key, items) {
+  localStorage.setItem(key, JSON.stringify(items));
+}
+
+function adminCard(container, title, details, action) {
+  const card = document.createElement("div");
+  card.className = "admin-item";
+
+  const heading = document.createElement("h3");
+  heading.textContent = title;
+
+  const description = document.createElement("p");
+  description.textContent = details;
+
+  card.append(heading, description);
+
+  if (action) {
+    const button = document.createElement("button");
+    button.textContent = "MARK APPROVED";
+    button.onclick = action;
+    card.appendChild(button);
+  }
+
+  container.appendChild(card);
+}
+
+function loadParentPanel() {
+  const eventsBox = document.getElementById("adminEvents");
+  const announcementsBox = document.getElementById("adminAnnouncements");
+  const memoriesBox = document.getElementById("adminMemories");
+  const libraryBox = document.getElementById("adminLibrary");
+
+  [eventsBox, announcementsBox, memoriesBox, libraryBox]
+    .forEach(box => box.replaceChildren());
+
+  const events = adminGet("kisingoEvents");
+  const announcements = adminGet("kisingoAnnouncements");
+  const memories = adminGet("kisingoMemories");
+  const notes = adminGet("kisingoLibrary");
+
+  let count = 0;
+
+  events.forEach((item, index) => {
+    if (item.approval === "Approved") return;
+    count++;
+    adminCard(
+      eventsBox,
+      item.name,
+      item.type + " • " + item.date + " • Pending review",
+      () => {
+        events[index].approval = "Approved";
+        adminSave("kisingoEvents", events);
+        loadParentPanel();
+      }
+    );
+  });
+
+  announcements.forEach((item, index) => {
+    if (item.approval === "Approved") return;
+    count++;
+    adminCard(
+      announcementsBox,
+      item.title,
+      item.message,
+      () => {
+        announcements[index].approval = "Approved";
+        adminSave("kisingoAnnouncements", announcements);
+        loadParentPanel();
+      }
+    );
+  });
+
+  memories.forEach((item, index) => {
+    if (item.approval === "Approved") return;
+    count++;
+    adminCard(
+      memoriesBox,
+      "Family memory",
+      item.caption || "Photo submission",
+      () => {
+        memories[index].approval = "Approved";
+        adminSave("kisingoMemories", memories);
+        loadParentPanel();
+      }
+    );
+  });
+
+  notes.forEach(item => {
+    adminCard(
+      libraryBox,
+      item.title,
+      item.category + " • " + item.content
+    );
+  });
+
+  if (!events.length) eventsBox.textContent = "No calendar requests yet.";
+  if (!announcements.length) announcementsBox.textContent = "No announcements yet.";
+  if (!memories.length) memoriesBox.textContent = "No memories submitted yet.";
+  if (!notes.length) libraryBox.textContent = "No library notes yet.";
+}
+
+loadParentPanel();
+</script>
+      item.title,
+      item.category + " • " + item.content
+    );
+  });
+
+  if (!events.length) eventsBox.textContent = "No calendar requests yet.";
+  if (!announcements.length) announcementsBox.textContent = "No announcements yet.";
+  if (!memories.length) memoriesBox.textContent = "No memories submitted yet.";
+  if (!notes.length) libraryBox.textContent = "No library notes yet.";
+}
+
+loadParentPanel();
+</script>
