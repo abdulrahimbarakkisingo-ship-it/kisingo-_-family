@@ -1356,4 +1356,134 @@ loadParentPanel();
 }
 
 loadParentPanel();
+<style>
+.kf-extra {
+  background: #111;
+  color: #f5d47a;
+  border: 1px solid #b58b35;
+  border-radius: 14px;
+  padding: 18px;
+  margin: 18px 0;
+  font-family: Arial, sans-serif;
+}
+.kf-extra input, .kf-extra button {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  margin: 7px 0;
+  border-radius: 8px;
+}
+.kf-extra input {
+  background: #222;
+  color: white;
+  border: 1px solid #8b6b2b;
+}
+.kf-extra button {
+  background: #c69b3c;
+  color: #111;
+  border: 0;
+  font-weight: bold;
+}
+.kf-note {
+  background: #222;
+  padding: 10px;
+  border-radius: 8px;
+  margin: 8px 0;
+  color: white;
+}
+.kf-extra h2 { color: #f5d47a; }
+</style>
+
+<section class="kf-extra">
+  <h2>🔔 Family Notifications</h2>
+  <p>Your family updates appear here.</p>
+  <div id="kfNotifications"></div>
+  <button onclick="kfRefreshNotifications()">Refresh Notifications</button>
+</section>
+
+<section class="kf-extra">
+  <h2>👤 My Profile</h2>
+  <label>Display name</label>
+  <input id="kfProfileName" placeholder="Enter your display name">
+  <label>About me</label>
+  <input id="kfProfileAbout" placeholder="Write a short introduction">
+  <button onclick="kfSaveProfile()">Save Profile</button>
+  <p id="kfProfileStatus"></p>
+  <div id="kfProfileDisplay"></div>
+</section>
+
+<script>
+function kfRefreshNotifications() {
+  const box = document.getElementById("kfNotifications");
+  const keys = [
+    ["kisingoEvents", "Calendar event"],
+    ["kisingoAnnouncements", "Announcement"],
+    ["kisingoMemories", "Family memory"]
+  ];
+
+  let updates = [];
+
+  keys.forEach(([key, label]) => {
+    try {
+      const items = JSON.parse(localStorage.getItem(key) || "[]");
+      items.forEach(item => {
+        updates.push({
+          label,
+          title: item.title || item.name || item.caption || "New family update",
+          status: item.approval || "Saved"
+        });
+      });
+    } catch (error) {}
+  });
+
+  box.innerHTML = "";
+
+  if (!updates.length) {
+    box.innerHTML = '<p class="kf-note">No updates yet.</p>';
+    return;
+  }
+
+  updates.reverse().forEach(item => {
+    const note = document.createElement("div");
+    note.className = "kf-note";
+    note.textContent = item.label + ": " + item.title +
+      " — " + item.status;
+    box.appendChild(note);
+  });
+}
+
+function kfSaveProfile() {
+  const name = document.getElementById("kfProfileName").value.trim();
+  const about = document.getElementById("kfProfileAbout").value.trim();
+
+  if (!name) {
+    alert("Please enter a display name.");
+    return;
+  }
+
+  localStorage.setItem("kfDemoProfile", JSON.stringify({name, about}));
+  document.getElementById("kfProfileStatus").textContent =
+    "Profile saved on this device!";
+  kfShowProfile();
+}
+
+function kfShowProfile() {
+  const profile = JSON.parse(
+    localStorage.getItem("kfDemoProfile") || "null"
+  );
+
+  if (!profile) return;
+
+  document.getElementById("kfProfileName").value = profile.name;
+  document.getElementById("kfProfileAbout").value = profile.about || "";
+
+  document.getElementById("kfProfileDisplay").textContent =
+    "Welcome, " + profile.name + "! " + (profile.about || "");
+}
+
+kfRefreshNotifications();
+kfShowProfile();
+</script>
+</body>
+
 </script>
