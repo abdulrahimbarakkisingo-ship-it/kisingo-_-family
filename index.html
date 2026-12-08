@@ -826,3 +826,149 @@ function showAnnouncements() {
 
 showAnnouncements();
 </script>
+<section class="family-library">
+  <h1>📚 FAMILY LIBRARY</h1>
+  <p>Our values, guidance and family knowledge.</p>
+
+  <div class="library-form">
+    <h2>Add a library note</h2>
+
+    <select id="libraryCategory">
+      <option>Family Rules</option>
+      <option>Family Values</option>
+      <option>Important Contacts</option>
+      <option>Family Guidance</option>
+      <option>Family Notes</option>
+    </select>
+
+    <input id="libraryTitle"
+      type="text" placeholder="Note title">
+
+    <textarea id="libraryContent"
+      placeholder="Write your note here..."></textarea>
+
+    <button onclick="saveLibraryNote()">
+      SAVE DEMO NOTE
+    </button>
+
+    <p id="libraryStatus"></p>
+  </div>
+
+  <h2>OUR FAMILY COLLECTION</h2>
+  <div id="libraryList"></div>
+
+  <p class="library-warning">
+    DEMO ONLY: Notes are stored in this browser.
+    Parent-only permissions and private storage are not connected.
+    Do not enter real private contacts or sensitive information.
+  </p>
+</section>
+
+<style>
+.family-library {
+  background: #080808;
+  color: #d4af37;
+  text-align: center;
+  padding: 35px 15px;
+}
+.library-form {
+  max-width: 450px;
+  margin: 20px auto;
+  padding: 20px;
+  border: 1px solid #d4af37;
+  border-radius: 12px;
+}
+.library-form input,
+.library-form select,
+.library-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  margin: 10px 0;
+}
+.library-form textarea {
+  min-height: 110px;
+}
+.library-form button {
+  width: 100%;
+  padding: 13px;
+  background: #d4af37;
+  border: 0;
+  border-radius: 7px;
+  font-weight: bold;
+}
+.library-card {
+  max-width: 450px;
+  margin: 12px auto;
+  padding: 15px;
+  background: #191919;
+  border: 1px solid #d4af37;
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+.library-card p {
+  color: white;
+}
+.library-warning {
+  color: #aaa;
+  font-size: 12px;
+}
+</style>
+
+<script>
+function saveLibraryNote() {
+  const category = document.getElementById("libraryCategory").value;
+  const title = document.getElementById("libraryTitle").value.trim();
+  const content = document.getElementById("libraryContent").value.trim();
+  const status = document.getElementById("libraryStatus");
+
+  if (!title || !content) {
+    status.textContent = "Please complete both fields.";
+    return;
+  }
+
+  const notes = JSON.parse(
+    localStorage.getItem("kisingoLibrary") || "[]"
+  );
+
+  notes.push({ category, title, content });
+
+  try {
+    localStorage.setItem("kisingoLibrary", JSON.stringify(notes));
+    document.getElementById("libraryTitle").value = "";
+    document.getElementById("libraryContent").value = "";
+    status.textContent = "Demo note saved!";
+    showLibraryNotes();
+  } catch (error) {
+    status.textContent = "Browser storage is full.";
+  }
+}
+
+function showLibraryNotes() {
+  const list = document.getElementById("libraryList");
+  const notes = JSON.parse(
+    localStorage.getItem("kisingoLibrary") || "[]"
+  );
+
+  list.replaceChildren();
+
+  notes.forEach(note => {
+    const card = document.createElement("div");
+    card.className = "library-card";
+
+    const heading = document.createElement("h3");
+    heading.textContent = note.title;
+
+    const category = document.createElement("p");
+    category.textContent = note.category;
+
+    const content = document.createElement("p");
+    content.textContent = note.content;
+
+    card.append(heading, category, content);
+    list.appendChild(card);
+  });
+}
+
+showLibraryNotes();
+</script>
