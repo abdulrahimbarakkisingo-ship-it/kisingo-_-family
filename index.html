@@ -1536,3 +1536,166 @@ function kfSavePhoto() {
 </script>
 </body>
 alert("Choose an image up to 7 MB.");if (!file.type.startsWith("image/") || file.size > 7 * 1024 * 1024) {
+
+<style>
+.kf-directory {
+  background:#101010;
+  color:#f5d47a;
+  border:1px solid #b58b35;
+  border-radius:16px;
+  padding:18px;
+  margin:18px 0;
+  font-family:Arial,sans-serif;
+}
+.kf-directory input,
+.kf-directory select,
+.kf-directory textarea {
+  box-sizing:border-box;
+  width:100%;
+  padding:12px;
+  margin:7px 0;
+  border-radius:8px;
+  background:#222;
+  color:white;
+  border:1px solid #b58b35;
+}
+.kf-directory button {
+  width:100%;
+  padding:12px;
+  margin-top:8px;
+  border:0;
+  border-radius:8px;
+  background:#c69b3c;
+  color:#111;
+  font-weight:bold;
+}
+.kf-member {
+  background:#222;
+  border:1px solid #765b29;
+  border-radius:12px;
+  padding:12px;
+  margin:12px 0;
+  color:white;
+  text-align:center;
+}
+.kf-member img {
+  width:85px;
+  height:85px;
+  border-radius:50%;
+  object-fit:cover;
+  border:2px solid #d4af37;
+}
+</style>
+
+<section class="kf-directory">
+  <h2>👑 FAMILY MEMBERS</h2>
+  <p>Create your own family directory profile.</p>
+
+  <input id="kfMemberName" placeholder="Your full name">
+
+  <select id="kfMemberRole">
+    <option value="">Choose your family role</option>
+    <option>Mother</option>
+    <option>Father</option>
+    <option>Son</option>
+    <option>Daughter</option>
+    <option>Other family member</option>
+  </select>
+
+  <textarea id="kfMemberBio" placeholder="Tell your family something about you"></textarea>
+
+  <label>Choose your profile picture</label>
+  <input id="kfMemberPhoto" type="file" accept="image/*">
+
+  <button onclick="kfAddMember()">Save My Profile</button>
+  <p id="kfMemberStatus"></p>
+
+  <h3>Our Family</h3>
+  <div id="kfMemberList"></div>
+</section>
+
+<script>
+function kfGetMembers() {
+  try {
+    return JSON.parse(localStorage.getItem("kfFamilyMembers") || "[]");
+  } catch(e) {
+    return [];
+  }
+}
+
+function kfRenderMembers() {
+  const list = document.getElementById("kfMemberList");
+  list.innerHTML = "";
+
+  kfGetMembers().forEach(member => {
+    const card = document.createElement("div");
+    card.className = "kf-member";
+
+    const photo = document.createElement("img");
+    photo.alt = "Family member picture";
+    if(member.photo) photo.src = member.photo;
+
+    const name = document.createElement("h3");
+    name.textContent = member.name;
+
+    const role = document.createElement("p");
+    role.textContent = member.role;
+
+    const bio = document.createElement("p");
+    bio.textContent = member.bio;
+
+    card.append(photo, name, role, bio);
+    list.appendChild(card);
+  });
+
+  if(!list.children.length) {
+    list.textContent = "No family profiles added yet.";
+  }
+}
+
+function kfAddMember() {
+  const name = document.getElementById("kfMemberName").value.trim();
+  const role = document.getElementById("kfMemberRole").value;
+  const bio = document.getElementById("kfMemberBio").value.trim();
+  const file = document.getElementById("kfMemberPhoto").files[0];
+
+  if(!name || !role) {
+    alert("Please enter your name and family role.");
+    return;
+  }
+
+  if(file && (!file.type.startsWith("image/") ||
+      file.size > 7 * 1024 * 1024)) {
+    alert("Choose an image up to 7 MB.");
+    return;
+  }
+
+  function saveMember(photo) {
+    const members = kfGetMembers();
+    members.push({name, role, bio, photo});
+    try {
+      localStorage.setItem("kfFamilyMembers", JSON.stringify(members));
+      document.getElementById("kfMemberStatus").textContent =
+        "Your profile has been saved on this device!";
+      document.getElementById("kfMemberName").value = "";
+      document.getElementById("kfMemberRole").value = "";
+      document.getElementById("kfMemberBio").value = "";
+      document.getElementById("kfMemberPhoto").value = "";
+      kfRenderMembers();
+    } catch(e) {
+      alert("Storage is full. Try a smaller picture.");
+    }
+  }
+
+  if(file) {
+    const reader = new FileReader();
+    reader.onload = () => saveMember(reader.result);
+    reader.readAsDataURL(file);
+  } else {
+    saveMember("");
+  }
+}
+
+kfRenderMembers();
+</script>
+</body>
