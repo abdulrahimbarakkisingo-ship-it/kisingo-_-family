@@ -1699,3 +1699,65 @@ function kfAddMember() {
 kfRenderMembers();
 </script>
 </body>
+function kfEditMember() {
+  const members = kfGetMembers();
+  const name = prompt("Enter the exact name of the profile to edit:");
+
+  if (!name) return;
+
+  const index = members.findIndex(
+    member => member.name.toLowerCase() === name.trim().toLowerCase()
+  );
+
+  if (index === -1) {
+    alert("Profile not found.");
+    return;
+  }
+
+  const member = members[index];
+
+  const newName = prompt("New name:", member.name);
+  if (newName === null || !newName.trim()) return;
+
+  const newRole = prompt("New family role:", member.role);
+  if (newRole === null || !newRole.trim()) return;
+
+  const newBio = prompt("New bio:", member.bio);
+  if (newBio === null) return;
+
+  members[index] = {
+    ...member,
+    name: newName.trim(),
+    role: newRole.trim(),
+    bio: newBio.trim()
+  };
+
+  localStorage.setItem("kfFamilyMembers", JSON.stringify(members));
+  kfRenderMembers();
+  alert("Profile updated!");
+}
+
+function kfDeleteMember() {
+  const members = kfGetMembers();
+  const name = prompt("Enter the exact name of the profile to delete:");
+
+  if (!name) return;
+
+  const index = members.findIndex(
+    member => member.name.toLowerCase() === name.trim().toLowerCase()
+  );
+
+  if (index === -1) {
+    alert("Profile not found.");
+    return;
+  }
+
+  if (!confirm("Delete this profile from this device?")) return;
+
+  members.splice(index, 1);
+  localStorage.setItem("kfFamilyMembers", JSON.stringify(members));
+  kfRenderMembers();
+  alert("Profile deleted.");
+}<button onclick="kfEditMember()">✏️ Edit Profile</button>
+<button onclick="kfDeleteMember()">🗑️ Delete Profile</button>
+
