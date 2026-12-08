@@ -143,4 +143,59 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.
   border-radius: 7px;
   font-weight: bold;
 }
+</style><section class="register-section">
+  <div class="register-card">
+    <h2>JOIN THE FAMILY</h2>
+    <p>Create your KISINGO FAMILY profile</p>
+
+    <input type="text" placeholder="Full name">
+    <input type="email" placeholder="Email address">
+
+    <select id="familyRole">
+      <option value="">Choose your role</option>
+      <option value="Parent">Parent Administrator</option>
+      <option value="Member">Family Member</option>
+    </select>
+
+    <input type="text" placeholder="Parent invitation code (parents only)">
+
+    <button onclick="alert('Registration preview only. Secure registration is not connected yet.')">
+      SUBMIT REGISTRATION
+    </button>
+
+    <p>Family members will need parent approval.</p>
+  </div>
+</section>
+
+<style>
+.register-section {
+  background: #080808;
+  color: #d4af37;
+  text-align: center;
+  padding: 35px 15px;
+}
+.register-card {
+  max-width: 380px;
+  margin: auto;
+  padding: 25px;
+  border: 1px solid #d4af37;
+  border-radius: 15px;
+}
+.register-card input,
+.register-card select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px;
+  margin: 10px 0;
+  border-radius: 7px;
+}
+.register-card button {
+  background: #d4af37;
+  color: #080808;
+  padding: 13px;
+  border: none;
+  border-radius: 7px;
+  font-weight: bold;
+  width: 100%;
+}
 </style>
